@@ -25,7 +25,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # v7 reads the remote's object format and inits the checkout to match.
+      # Before 6.0.3 it always init'd SHA-1, so this repository's 64-hex commit
+      # id was not a valid object id there and git looked it up as a ref name:
+      # "couldn't find remote ref <id>". This repository is SHA-256.
+      - uses: actions/checkout@v7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
