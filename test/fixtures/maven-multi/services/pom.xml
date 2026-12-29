@@ -1,0 +1,7 @@
+<project>
+  <artifactId>services</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <module>api/pom.xml</module>
+  </modules>
+</project>

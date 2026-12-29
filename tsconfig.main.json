@@ -1,0 +1,25 @@
+{
+  // The main process. Electron runs these files as they are, by
+  // removing the types, so nothing is ever written out.
+  "compilerOptions": {
+    "target": "esnext",
+    "lib": ["esnext"],
+    "types": ["node"],
+    // Not "nodenext": without a "type" in package.json that takes every .ts
+    // file for CommonJS and refuses its imports. The cost is that an import
+    // without its file ending passes here; test/imports.test.ts finds those.
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    // For the three files that stay JavaScript. preload.js asks to be checked.
+    "allowJs": true,
+    "checkJs": false,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["app/**/*.ts", "app/**/*.js"],
+  "exclude": ["app/renderer"]
+}

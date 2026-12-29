@@ -1,0 +1,69 @@
+.dbsecrow{display:flex;align-items:center}
+.dbobjs .dbsecrow .icon{width:auto;flex:none;padding:5px;margin-top:4px}
+.dbobjs .dbsecrow .dbsec{flex:1;min-width:0}
+.ixcols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;max-height:24vh;overflow:auto}
+.ixcols .fl{flex-basis:100%;margin:0}
+.ixcols .plain{padding:4px 10px;font-size:13px}
+.ixcols [aria-pressed="true"]{background:var(--sel);border-color:var(--accent)}
+.dbpart{display:flex;align-items:center;gap:10px;padding:12px 10px 7px;font-size:13px;position:sticky;left:0;width:max-content}
+.dbpart .plain{padding:3px 10px}
+.dbdef{margin:0 10px;max-height:none}
+.grid.made{min-width:0;border-top:1px solid var(--line)}
+.grid.made th{position:static;padding:6px 10px;font-weight:600}
+/* In sight however wide the table is. */
+.grid.made .do,.grid.made .doh{position:sticky;right:0;border-left:1px solid var(--line)}
+.grid.made .do{padding:0 4px;background:var(--term)}
+.grid.made .do .icon{padding:5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Once a column has been dragged, every width is the table's own. */
+.grid.fixed{table-layout:fixed}
+.grid.fixed td{max-width:none}
+.grid.fixed th button{overflow:hidden}
+.grid.fixed th button span,.grid.fixed th button small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.grid th.fill,.grid td.fill{border-right:none;padding:0}
+.grid:not(.fixed) th.fill{width:100%}
+.grid th .grip{position:absolute;top:0;right:0;z-index:4;width:9px;height:100%;cursor:col-resize;touch-action:none}
+.grid th .grip::before{content:"";position:absolute;top:0;bottom:0;right:3px;width:2px;background:var(--accent);opacity:0}
+.grid th .grip:hover::before,.grid th .grip:focus-visible::before,.grid th .grip.on::before{opacity:1}
+.grid th .grip:focus-visible{outline:none}
+.gridbox.resizing{cursor:col-resize;user-select:none}
+.null{color:var(--faint);font-style:italic}
+.blob{color:var(--dim);font-family:var(--ui)}
+.fk{color:var(--blue);padding:0;border-radius:2px;font:inherit}
+.fk:hover{text-decoration:underline;background:none}
+.valb{position:absolute;right:3px;top:3px;padding:4px;color:var(--faint);background:none}
+.valb svg{width:12px;height:12px;display:block}
+.dbvalue{position:relative;width:min(var(--vw,440px),75%);flex:none;min-height:0;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.dbvalue .dbtools{flex-wrap:nowrap}
+.dbvalue .dbfoot{flex-wrap:wrap}.dbvalue .dbfoot button{white-space:nowrap}
+.vedge{position:absolute;inset:0 auto 0 -4px;width:7px;z-index:1;cursor:col-resize;touch-action:none}
+.vedge:hover,.vedge:focus-visible{background:var(--accent);opacity:.5;outline:0}
+.vedit{flex:1;min-height:0;position:relative;background:var(--term)}
+.vedit .editwrap{position:absolute;inset:0}
+.vedit .editwrap .text{padding:10px 12px;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.vedit .vnull{position:absolute;top:10px;left:13px;pointer-events:none;font:13px/1.55 var(--mono)}
+.vwrong{padding:6px 12px;border-top:1px solid var(--line);color:var(--rust)}
+.vbody{flex:1;min-height:0;overflow:auto;padding:12px}
+.vbody p{margin:0 0 10px}
+.vbody pre{margin:0 0 10px;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.vbody .vpic{display:block;max-width:100%;border-radius:4px;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.vbody .vhex{white-space:pre;overflow-x:auto;font-size:12px}
+.vbody .prose{font-family:var(--ui)}
+.dbacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dbsign{width:320px;max-width:100%;text-align:left}
+.dbsign .cb,.dbsign p{margin-top:12px!important}
+.dbbad,.dbcert{border:1px solid var(--line);border-radius:9px;padding:11px 14px;text-align:left;font-size:13px}
+.dbbad{background:var(--alert-bg);border-color:var(--rust)}
+.dbbad pre,.dbcert pre{margin:7px 0;font:12px/1.5 var(--mono);white-space:pre-wrap}
+.dbbad pre{margin-bottom:0}
+.dbvia{margin:-4px 0 12px}
+.dbtest{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.dbtest .bad{color:var(--rust)}
+.srvsaved .cut{min-width:0}
+.srvsaved .plain{flex:none}
+.srvsaved{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}
+.srvsaved .plain{padding:4px 10px;color:var(--text)}
+.srvsaved.srvopen{padding:7px 10px;border-radius:7px;background:var(--warn-bg)}
+.srvkey{display:flex;gap:8px;margin-top:4px}
+.srvkey .field{flex:1;min-width:0;margin-top:0}
+.srvkey .plain{flex:none;color:var(--text)}

@@ -1,0 +1,10 @@
+<project>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+  </parent>
+  <artifactId>no-plugin</artifactId>
+  <dependencies>
+    <dependency><artifactId>spring-boot-starter</artifactId></dependency>
+  </dependencies>
+</project>

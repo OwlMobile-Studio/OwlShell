@@ -1,0 +1,38 @@
+/* ---- the documents of MongoDB ---- */
+.docask{display:flex;gap:7px;padding:8px 10px 6px;align-items:center;flex:none}
+.docpane{container-type:inline-size}
+@container (max-width:620px){.docask{flex-wrap:wrap}.askpart{flex-basis:200px!important}}
+.askpart{display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0;font-size:12px;color:var(--dim)} .askpart.filter{flex-grow:2}
+.askbox{position:relative;flex:1;min-width:0;padding:0;overflow:hidden} .askbox.bad{border-color:var(--rust)}
+.askbox:focus-within{outline:2px solid var(--accent);outline-offset:-1px}
+.askbox .editwrap{position:absolute;inset:0} .askbox .editwrap .text{padding:4px 9px;font:13px/20px var(--mono);color:var(--text);white-space:pre;overflow-wrap:normal;scrollbar-gutter:auto;scrollbar-width:none}
+.askbox .editwrap textarea.edit{color:transparent} .askbox textarea::placeholder{color:var(--faint)}
+.docside{min-height:0;padding:7px 10px 0;border:0} .docfields .mixed{color:var(--hl-num)} .dbtable .grid.docfields th{padding:5px 10px;text-align:left} .dbtable .grid.docfields td{max-width:300px} .dbtable .grid.docfields td:nth-child(2){white-space:normal} .dbtable .grid.docfields td:last-child{max-width:260px} .docfields .link{padding:0;margin-left:8px;line-height:inherit}
+.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:1px;margin-right:7px} .meter i{display:block;height:100%;background:var(--moss)}
+.docask .solid,.docask .plain{padding:5px 14px}
+.sqlsay{flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px} .sqlsay code{min-width:120px;max-height:96px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)} .sqlsay p{flex:1 0 100%;margin:0} .sqlsay~.docsay{padding-top:7px}
+.docsay{display:flex;gap:10px;align-items:center;padding:0 10px 7px;border-bottom:1px solid var(--line);flex:none}
+.docsay>span:not(.grow1){flex:none} .docsay code{flex:1;font:12px var(--mono);color:var(--dim)} .docsay .hot{color:var(--hl-num)}
+.docsay .link{flex:none;text-decoration:underline} .docsay .seg{padding:3px 11px} .docsay .icon{padding:4px}
+.docbox{flex:1;min-width:0;overflow:auto;background:var(--term)}
+.doc{position:relative;margin:10px;padding:7px 6px;border:1px solid var(--line);border-radius:9px;font:13px/1.55 var(--mono);content-visibility:auto;contain-intrinsic-size:auto 160px}
+.docbtns{position:absolute;right:6px;top:5px;display:flex;gap:1px;opacity:0;background:var(--term);border-radius:6px;z-index:1} .docbtns .icon{padding:4px} .doc:hover .docbtns,.docbtns:focus-within{opacity:1}
+.doc.chd{border-color:var(--accent)} .doc.new{background:var(--add-bg)} .doc.del{background:var(--alert-bg)} .doc.del .docline{text-decoration:line-through;color:var(--dim)}
+.docline.ch,.docline.new{background:var(--warn-bg);box-shadow:inset 2px 0 var(--accent)} .docline.in .dk{text-decoration:underline dotted var(--accent);text-underline-offset:3px} .docline.gone .dk,.docline.gone .dv,.grid td.gone{text-decoration:line-through;color:var(--dim)}
+.docacts{display:flex;flex:none;opacity:0} .docacts .icon{padding:3px} .docacts svg{width:12px;height:12px;display:block} .docline:hover .docacts,.docacts:focus-within{opacity:1} .docthere{color:var(--rust);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docedit{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start;min-width:0;flex:1} .docedit .field{padding:2px 6px;font-size:12.5px} .docedit>textarea,.docedit>input{flex:1;min-width:150px;max-width:640px;resize:vertical} .docedit>select{width:auto;flex:none} .docbad{flex-basis:100%;color:var(--rust);white-space:normal}
+.docrules{position:relative;flex:1;min-height:0;overflow:auto;display:flex} .docrules>*{flex:1;min-width:0} .chform{border:0;padding:0;margin:0 0 12px;min-width:0;display:grid;gap:12px} .chform p{margin:0} .chage{display:flex;gap:8px;align-items:center} .chage .field{width:auto;flex:none} .chage input{max-width:110px} .chsays>*{margin:0 0 8px}
+.stepsbox{padding:10px} .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:var(--bg)} .step>div{padding:8px 10px;min-width:0} .step.off .stepin{opacity:.55}
+.stepout{border-left:1px solid var(--line);max-height:300px;overflow:auto} .stepout p{margin:0 0 6px} .stepout pre{margin:0 0 6px;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere} .stepbad{color:var(--rust)}
+.stephead{display:flex;align-items:center;gap:6px;margin-bottom:7px} .stephead select{width:auto;padding:3px 6px} .stephead .icon{padding:4px} .stephead .cb{flex:none;margin:0} .stepbox{width:100%} .addstep{display:flex;gap:10px;align-items:baseline} .addstep .chips{display:flex;flex-wrap:wrap;gap:5px} .addstep .chips button{padding:3px 9px} .addstep>span:first-child{flex:none}
+@container (max-width:640px){.step{grid-template-columns:minmax(0,1fr)} .stepout{border-left:0;border-top:1px solid var(--line)}}
+.docfoot .grow1{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .docfoot>*{flex-shrink:0} @container (max-width:820px){.docfoot .dbsize>span,.docfoot .docword,.docfoot .dbsep{display:none} .docfoot{gap:7px}}
+#docjson{width:min(820px,94vw)} .docjson{position:relative;height:min(52vh,520px);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px;display:flex;background:var(--term)} .docjson>*{flex:1;min-width:0}
+.docline{display:flex;align-items:center;gap:6px;min-height:24px;padding-right:34px;border-radius:5px} .docline:hover{background:var(--hover)}
+.docline .tw{width:18px;flex:none;padding:3px;color:var(--dim)} .docline .tw svg{width:12px;height:12px;display:block} .tw .shut{transform:rotate(-90deg)}
+.docline .dk{color:var(--hl-fn);flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:pre} .docline .dk::after{content:":";color:var(--faint)}
+.dv{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .docpane .grid .dv{display:inline-block;max-width:340px;vertical-align:bottom;font:inherit;padding:0;line-height:inherit}
+.dv.string{color:var(--hl-str)} .dv.int,.dv.double,.dv.long,.dv.decimal{color:var(--hl-num)} .dv.bool,.dv.null,.dv.undefined{color:var(--hl-key)} .dv.object,.dv.array{color:var(--dim)}
+.doctext{margin:2px 34px 6px 0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--hl-str)}
+.docpane .link{text-decoration:underline} .docrest{margin-left:24px}
+.dbobj .n{margin-left:auto;padding-left:6px;color:var(--faint);font-size:11px;flex:none}

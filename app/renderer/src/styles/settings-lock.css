@@ -1,0 +1,20 @@
+/* ---- the lock screen ---------------------------------------------------- */
+/* Covers everything, other dialogs included. What is under it is not drawn at
+   all: opacity, because something inside can make itself visible again. */
+html.locked body>*:not(#lock){opacity:0!important}
+#lock{width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;
+  background:var(--term);align-items:center;justify-content:center}
+#lock::backdrop{background:var(--term)}
+.lockbox{display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:min(320px,calc(100vw - 48px));text-align:center}
+.lockbox h2{margin:0;font-size:17px}
+.lockbox p{margin:0}
+.lockbox .field,.lockbox .solid{width:100%;text-align:center}
+.lockowl{width:44px;height:44px;color:var(--accent)}
+.lockerr{color:var(--rust);font-size:13px;min-height:1.4em}
+.lockacts{display:flex;gap:8px;margin-top:4px}
+.lockacts .danger{color:var(--rust);border-color:var(--rust)}
+.lockacts .danger:hover{background:var(--alert-bg)}
+#lockform{padding:4px 0 14px}
+#lockform .segmented{align-self:flex-start;margin-bottom:12px}
+#lockform button:disabled,.lockbox button:disabled{opacity:.5;cursor:default}

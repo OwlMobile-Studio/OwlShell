@@ -1,0 +1,30 @@
+node_modules/
+dist/
+out/
+build/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.ssh.example
+__pycache__/
+*.pyc
+
+# Device identity and trust. These belong in the app's data directory, never
+# in the repo -- a private key must never travel.
+device.key
+device.crt
+*.key
+*.pem
+trusted.json
+allowlist.txt
+
+# Vite build output
+app/renderer/dist/
+
+# Sample projects for the tests hold folders named build and node_modules on
+# purpose: the scan has to skip them.
+!test/fixtures/**
+
+# Built from askpass.c by scripts/askpass.js
+app/askpass/askpass.exe

@@ -1,0 +1,13 @@
+/* ---- the scratchpad ---- */
+.scratch{position:relative;flex:none;height:min(var(--sh,190px),max(100px,100% - 200px));display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.scratch .dbtools{flex-wrap:nowrap}
+.scratch .dbtools button{flex:none}
+.scratch .plain{padding:4px 10px}
+.scratch .padto{min-width:0} .scratch .padgap{flex:1}
+/* Where it goes to is never cut away: without the width it has its own line. */
+.scratch{container-type:inline-size}
+@container (max-width:560px){.scratch .dbtools{flex-wrap:wrap}.scratch .padto{order:1;flex:1 0 100%}}
+.scratchtext{flex:1;min-height:0;position:relative;background:var(--term)}
+.scratchtext .editwrap{position:absolute;inset:0}
+.scratchtext .editwrap .text{padding:8px 12px;font:13px/1.5 var(--mono);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.scratchtext .editwrap textarea.edit{color:transparent}

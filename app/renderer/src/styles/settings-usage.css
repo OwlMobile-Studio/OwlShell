@@ -1,0 +1,16 @@
+/* ---- agent limits ------------------------------------------------------ */
+#usage{flex:none;border-top:1px solid var(--line);padding:5px 6px;max-height:40%;overflow-y:auto}
+.urow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;
+  padding:4px 8px;border-radius:6px;background:none;text-align:left;font-size:12px;line-height:1.3}
+.urow:hover{background:var(--hover)}
+.urow.on{background:var(--sel)}
+.urow.other{opacity:.6}
+.urow.other:hover,.urow.other:focus-visible{opacity:1}
+.urow .unum{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.urow .unum b{color:var(--text);font-weight:600}
+.utrack{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.ufill{display:block;height:100%;border-radius:3px;background:var(--moss);transition:width .3s}
+.urow.warn .ufill{background:var(--hl-num)}
+.urow.full .ufill{background:var(--rust)}
+.urow.loading .utrack{opacity:.5}
+@media (prefers-reduced-motion:reduce){.ufill{transition:none}}

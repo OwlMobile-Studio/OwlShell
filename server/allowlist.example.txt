@@ -1,0 +1,2 @@
+# One device pin per line. Comments after #.
+# Get a pin from OwlShell: Devices -> This device.

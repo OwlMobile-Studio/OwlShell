@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--term);color:var(--text);font:14px/1.4 var(--ui);overflow:hidden}
+/* Vue mounts here, so the grid lives on the mount point rather than on body.
+   Dialogs are teleported to body so they never become grid items. */
+/* The sidebar column is sized by the sidebar itself (a fixed width plus a
+   negative left margin when collapsed) rather than by a track width, so the
+   slide is one animated property and the groups never reflow on the way out. */
+#app{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left}
+button:hover{background:var(--raise)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+[hidden]{display:none!important}
+.dim{color:var(--dim)} .small{font-size:12px}
+.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

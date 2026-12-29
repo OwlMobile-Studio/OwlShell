@@ -1,0 +1,72 @@
+/* ---- group file explorer ---------------------------------------------- */
+/* Two panes in one tab: this computer's files beside a server's. The halves
+   are positioned boxes because a pane fills one absolutely, and the left one
+   is the sized half, as the drag handle on its right edge says. */
+.filessplit{position:absolute;inset:0;display:flex;min-height:0}
+.filesside{position:relative;flex:none;min-height:0;
+  width:min(var(--bw,360px),max(220px,100% - 320px));border-right:1px solid var(--line)}
+.filesmain{position:relative;flex:1;min-width:0;min-height:0}
+.filespane{position:absolute;inset:0;display:flex;flex-direction:column;
+  background:var(--term);min-height:0}
+.fphead{display:flex;align-items:center;gap:4px;padding:7px 12px;
+  border-bottom:1px solid var(--line);flex:none}
+.crumb{padding:3px 6px;border-radius:5px;font-size:13px}
+.crumb:hover{background:var(--raise)}
+/* The path, as crumbs until it is typed into. The blank after them is the way
+   in, so it keeps some width however long the path is. */
+.fpaddr{display:flex;align-items:center;gap:4px;flex:1;min-width:0;height:30px;margin-right:4px;
+  padding:0 3px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fpaddr>*{flex:none}
+.fpaddr .fpedit{flex:1 0 32px;align-self:stretch;cursor:text;padding:0}
+.fpaddr .fpedit:hover{background:none}
+.fpaddr.typing{border-color:var(--accent)}
+.fpaddr.bad{border-color:var(--rust)}
+.fpaddr input{flex:1;min-width:0;background:none;border:0;outline:none;padding:0 5px;
+  font-family:var(--mono);font-size:13px}
+.fpsays{margin:0;padding:6px 16px;font-size:13px;color:var(--rust);flex:none;
+  border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.fpbody{flex:1;overflow-y:auto;padding:6px 8px;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.fplist{display:flex;flex-direction:column}
+.fprow{display:flex;align-items:center;border-radius:7px}
+.fprow:hover{background:var(--raise)}
+.fprow .icon{opacity:0;margin-right:4px}
+.fprow:hover .icon,.fprow .icon:focus-visible{opacity:1}
+/* The left padding is set per row in the tree, so it is not in this rule. */
+.fpopen{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:6px 10px}
+.fpopen:hover{background:none}
+/* Which file the panel on the right is showing. */
+.fpopen.on,.fpopen.on:hover{background:var(--sel)}
+.fpopen .cut{flex:1}
+.fpicon{color:var(--dim)}
+.fpicon.dirish{color:var(--accent)}
+/* The twisty keeps its space on a file row as well, so names down a level
+   line up with each other instead of with their parent's folder icon. */
+.twisty{width:11px;height:11px;margin-right:-4px;color:var(--faint);
+  transition:transform .12s ease}
+.twisty.open{transform:rotate(90deg)}
+.twisty.none{visibility:hidden}
+.twisty.wait{opacity:.4}
+.fprow:hover .twisty{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.twisty{transition:none}}
+/* A folder with more in it than was read, said where its contents stop. */
+.fpmore{margin:1px 0 3px;font-size:12px;color:var(--faint)}
+/* Files on their way to or from a server. Under the list, so one starting
+   does not shove the rows down. */
+.xfers{flex:none;border-top:1px solid var(--line);max-height:132px;overflow-y:auto}
+.xfer{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;font-size:12px}
+.xfer+.xfer{border-top:1px solid var(--line)}
+.xfer>svg{flex:none;width:14px;height:14px;color:var(--dim)}
+.xfer>.cut{flex:1;min-width:0}
+.xfer.failed>svg{color:var(--rust)}
+.xerr{flex:2;min-width:0;color:var(--rust)}
+.xsays{flex:2;min-width:0}
+.xbar{flex:none;width:92px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.xbar>i{display:block;height:100%;background:var(--accent);transition:width .12s linear}
+.xfer>.x{flex:none;width:22px;height:22px}
+.xfer>.x svg{width:12px;height:12px}
+/* Where a drop goes: the folder on show, or the rows of the one under the
+   pointer. */
+.filespane.dropping{outline:2px dashed var(--accent);outline-offset:-3px}
+.fplist>.lands{border-radius:0;background:var(--sel);box-shadow:inset 2px 0 0 var(--accent)}
+.filespane .msg{padding:14px 12px;margin:0}

@@ -1,0 +1,9 @@
+{
+  "name": "web",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "rimraf dist",
+    "build": "vite build",
+    "postinstall": "patch-package"
+  }
+}

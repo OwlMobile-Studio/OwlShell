@@ -1,0 +1,11 @@
+[tool.poetry]
+name = "pkg"
+version = "0.1.0"
+
+[tool.poetry.scripts]
+serve = "pkg.server:run"
+"db-reset" = { callable = "pkg.db:reset" }
+
+[tool.poetry.dependencies]
+python = "^3.12"
+flask = "^3"

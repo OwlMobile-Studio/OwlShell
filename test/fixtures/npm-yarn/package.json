@@ -1,0 +1,9 @@
+{
+  "name": "yarn-app",
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest",
+    "cache:clear": "node clear.js"
+  }
+}

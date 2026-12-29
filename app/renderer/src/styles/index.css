@@ -1,0 +1,35 @@
+/* All the styles, in the order they apply, which Vite joins into one file.
+   Only imports belong here. A file is named after its feature, and one that
+   several features use has a plain name: theme, base, dialogs, menu, toasts.
+
+   The order matters. Of two rules that are equally specific the later one
+   wins, so moving a line here can change what the window looks like. */
+@import "./theme.css";
+@import "./base.css";
+@import "./groups-sidebar.css";
+@import "./files-panel.css";
+@import "./groups-tree.css";
+@import "./groups-tabs.css";
+@import "./terminal-bars.css";
+@import "./servers.css";
+@import "./database-editor.css";
+@import "./database-agent.css";
+@import "./terminal-scratch.css";
+@import "./mongodb.css";
+@import "./database.css";
+@import "./sql-dialogs.css";
+@import "./database-values.css";
+@import "./terminal-panes.css";
+@import "./dialogs.css";
+@import "./settings-usage.css";
+@import "./servers-devices.css";
+@import "./files-view.css";
+@import "./settings.css";
+@import "./toasts.css";
+@import "./menu.css";
+@import "./files-explorer.css";
+@import "./git.css";
+@import "./settings-lock.css";
+@import "./groups-names.css";
+@import "./database-roles.css";
+@import "./worktrees.css";

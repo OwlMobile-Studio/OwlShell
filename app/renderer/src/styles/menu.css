@@ -1,0 +1,13 @@
+/* ---- context menu ------------------------------------------------------ */
+.menuscrim{position:fixed;inset:0;z-index:40}
+.menu{position:fixed;min-width:208px;padding:5px;border-radius:9px;
+  background:var(--side);border:1px solid var(--line);
+  box-shadow:0 10px 30px #0008}
+.menu button{display:flex;align-items:center;gap:14px;width:100%;
+  padding:6px 10px;border-radius:6px;font-size:13px}
+.menu button:hover:not([disabled]),.menu button:focus-visible{background:var(--raise)}
+.menu button[disabled]{opacity:.4;cursor:default}
+.menu button .cut{flex:1}
+.menu button .micon{width:14px;height:14px;flex:none;margin-right:-6px}
+.menu kbd{font:11px var(--mono);color:var(--dim)}
+.menusep{height:1px;margin:5px 6px;background:var(--line)}

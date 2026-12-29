@@ -1,0 +1,43 @@
+/* ---- SQL of your own ---- */
+.sqled{position:relative;flex:none;overflow:hidden;background:var(--term)}
+.sqled .editwrap{position:absolute;inset:0}
+.sqled .nums{z-index:1;background:var(--term);pointer-events:none}      /* a long line goes under it */
+.numbered .text{white-space:pre;overflow-wrap:normal;padding:8px 12px 8px 52px;font:13px/1.5 var(--mono);color:var(--text)}
+.numbered .nums{right:auto;width:42px;padding:8px 8px 8px 0;text-align:right;color:var(--faint);overflow:hidden;scrollbar-gutter:auto;user-select:none}
+/* What could come next, below the word that is being typed. */
+.suggests{position:fixed;z-index:45;min-width:250px;max-width:min(560px,94vw);max-height:214px;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--side);box-shadow:0 10px 30px rgb(0 0 0/.35);font-size:13px}
+.suggests>div{display:flex;align-items:center;gap:8px;height:25px;padding:0 8px;border-radius:5px;cursor:default}
+.suggests>div:hover{background:var(--raise)}
+.suggests>.on{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.suggests svg,.suggests .sk{width:14px;height:14px;flex:none;color:var(--dim)}
+.suggests .sk{font:italic 12px/14px var(--mono);text-align:center}
+.suggests .sk.column{color:var(--blue)}.suggests .sk.function,.suggests .sk.join{color:var(--moss)}
+.suggests .n{margin-left:auto;padding-left:14px;font-size:11px;color:var(--dim);max-width:50%}
+.cellpick.linked{min-width:230px}.cellpick.linked .mono{flex:none;max-width:60%}.cellpick p{margin:4px 8px;max-width:300px}
+.cellpick{min-width:150px}.cellpick>div{padding-right:18px}
+.datepick{position:fixed;z-index:45;width:262px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--side);box-shadow:0 10px 30px rgb(0 0 0/.35);font-size:13px}
+.dphead,.dpfoot{display:flex;align-items:center;gap:4px}
+.dphead b{flex:1;text-align:center;font-weight:600}.dphead .icon{width:26px;height:26px;font-size:16px;line-height:1}
+.dpdays{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin:6px 0 8px;text-align:center}
+.dpdays span{font-size:11px;line-height:22px}
+.dpdays button{display:block;height:27px;text-align:center;padding:0;border-radius:6px;font-variant-numeric:tabular-nums}
+.dpdays button:hover{background:var(--raise)}.dpdays .off{color:var(--faint)}.dpdays .today{box-shadow:inset 0 0 0 1px var(--line)}
+.dpdays .on,.dpdays .on:hover{background:var(--accent);color:var(--on-accent)}
+.dpfoot .field{width:34px;padding:3px 2px;text-align:center;font:13px var(--mono);appearance:textfield}
+.dpfoot .field::-webkit-inner-spin-button{display:none}
+.dpfoot .plain{padding:4px 9px}.dpfoot .plain svg{width:13px;height:13px;display:block}
+.suggests .mono{font-family:var(--mono);flex:none;max-width:75%}
+.sqledge{height:6px;flex:none;cursor:row-resize;border-bottom:1px solid var(--line);touch-action:none}
+.sqledge:hover,.sqledge:focus-visible{background:var(--accent);opacity:.5;outline:0}
+.sqlbar{border-bottom:0;min-height:36px;padding-bottom:2px}
+.dbtools .solid{padding:5px 14px}
+.dbtools .plain.on{background:var(--sel);border-color:var(--accent)}
+.dbrun{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dbbad p{margin:8px 0 0}
+/* The edge of a panel. Above the headings of a grid beside it, which stay put
+   while it scrolls. */
+.paneledge{position:absolute;z-index:5;touch-action:none}
+.paneledge.left{inset:0 auto 0 -4px;width:7px;cursor:col-resize}
+.paneledge.right{inset:0 -4px 0 auto;width:7px;cursor:col-resize}
+.paneledge.top{inset:-4px 0 auto;height:7px;cursor:row-resize}
+.paneledge:hover,.paneledge:focus-visible{background:var(--accent);opacity:.5;outline:0}

@@ -1,0 +1,9 @@
+/* sidebar: groups only */
+aside{background:var(--side);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0}
+#sidebar{width:var(--sidew);transition:margin-left .18s ease}
+/* Hidden means out of reach as well as out of sight: visibility keeps the
+   buttons off the tab order, and only flips once the slide has finished. */
+#app.own{grid-template-columns:minmax(0,1fr) auto}
+#app.sideoff #sidebar{margin-left:calc(0px - var(--sidew));visibility:hidden;
+  transition:margin-left .18s ease,visibility 0s linear .18s}

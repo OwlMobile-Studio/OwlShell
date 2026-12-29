@@ -1,0 +1,20 @@
+# Main stack
+x-common: &common
+  restart: unless-stopped
+
+services:
+  web:
+    <<: *common
+    build: .
+    ports:
+      - "3000:3000"
+  # the database
+  db:
+    image: "postgres:16"
+    environment:
+      POSTGRES_PASSWORD: secret
+  "cache":
+    image: redis:7-alpine
+
+volumes:
+  data: {}

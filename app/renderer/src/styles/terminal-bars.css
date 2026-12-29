@@ -1,0 +1,45 @@
+/* what a run tab can do, under the strip */
+.runbar,.rerunbar{display:flex;align-items:center;gap:4px;padding:4px 12px;flex:none;
+  border-bottom:1px solid var(--line)}
+.runact{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:13px;color:var(--rust)}
+.runact:hover{background:var(--alert-bg)}
+.runact.start{color:var(--moss)}
+.runact.start:hover{background:color-mix(in srgb,var(--moss) 14%,transparent)}
+/* A click on it goes to the bar, which leaves the keyboard with the terminal. */
+.runact:disabled{opacity:.45;pointer-events:none}
+.runwhat{flex:1;min-width:0;margin-left:6px;font-family:var(--mono)}
+.runfail{color:var(--rust);flex:none}
+.plain{border:1px solid var(--line);padding:7px 12px}
+/* Destructive, and sitting away from Save: coloured only on hover so it does
+   not shout from a settings dialog you opened for something else. */
+.acts .danger{margin-right:auto;color:var(--rust);border-color:transparent}
+.acts .danger:hover{background:var(--alert-bg);border-color:var(--rust)}
+.solid{background:var(--accent);color:var(--on-accent);font-weight:600;padding:7px 14px}
+.solid:hover{background:var(--accent-hi)}
+.withicon{display:inline-flex;align-items:center;gap:6px}
+.withicon svg{width:14px;height:14px;flex:none}
+
+/* a tab reopened from the last run, waiting to be started */
+#sleeppane{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;background:var(--term);
+  text-align:center;padding:24px}
+.sleepbig{width:34px;height:34px;color:var(--dim)}
+.sleepname{font-size:15px;font-weight:600}
+.sleepwhat{max-width:min(520px,80%);font-family:var(--mono);font-size:13px;
+  color:var(--dim);background:var(--raise);padding:4px 10px;border-radius:3px}
+#sleeppane .solid{margin-top:4px}
+.sleepacts{display:flex;align-items:center;gap:8px}
+.sleepacts .plain{margin-top:4px;padding:7px 14px}
+.sleepmark{width:13px;height:13px;flex:none;opacity:.55}
+
+/* finding text in a tab, under the strip for as long as it is open */
+.findbar{display:flex;align-items:center;gap:4px;padding:4px 12px;flex:none;
+  border-bottom:1px solid var(--line)}
+.findicon{width:14px;height:14px;flex:none;color:var(--dim)}
+.findq{width:260px;background:var(--term);border:1px solid var(--line);
+  padding:3px 8px;font-size:13px;color:var(--text)}
+.findq:focus{border-color:var(--accent);outline:none}
+.findq.none{border-color:var(--rust)}
+.findsays{flex:1;min-width:0;margin-left:4px}
+.findaa{font-size:11px;font-weight:600;letter-spacing:.3px}
+.findbar .icon.on{background:var(--sel);color:var(--accent)}

@@ -1,0 +1,34 @@
+/* which server a tab is on, under the strip, for as long as it is there */
+.serverbar{display:flex;align-items:center;gap:8px;padding:4px 12px;min-height:32px;flex:none;
+  border-bottom:1px solid var(--line);font-size:13px;user-select:none}
+.serverbar .where{flex:1;min-width:0;font-family:var(--mono);cursor:text;user-select:text}
+.serverbar.lost{background:var(--alert-bg);border-bottom-color:var(--rust)}
+.srvicon{width:14px;height:14px;flex:none;color:var(--moss)}
+.srvicon.lost,.serverbar.lost .srvicon{color:var(--rust)}
+.srvrow{display:flex;align-items:center;gap:4px}
+.srvrow>.srvopen{flex:1;min-width:0}
+.srvrow.dropabove{box-shadow:inset 0 2px 0 var(--accent)}
+.srvrow.dropbelow{box-shadow:inset 0 -2px 0 var(--accent)}
+.srvform{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.srvform .wide{grid-column:1/-1}
+.srvform .cb{margin:0 0 14px}
+.engines{align-self:start;width:max-content;max-width:100%;margin-top:4px}
+.engines .seg{display:flex;align-items:center;gap:7px}
+.brand{stroke:none}
+/* Outlines, a little heavier than drawn so they hold up when small. */
+.brand.postgres{fill:light-dark(#4169e1,#86a1f7);stroke:light-dark(#4169e1,#86a1f7);stroke-width:.45}
+.brand.mysql{fill:light-dark(#4479a1,#74b0dc);stroke:light-dark(#4479a1,#74b0dc);stroke-width:.25}
+.brand.mongodb{fill:light-dark(#3f8f3c,#6cc067)}
+.brand.mariadb{fill:light-dark(#003545,#5fa9bd)}
+.engines .seg.on .brand{fill:currentColor}
+.engines .seg.on .brand:not(.mariadb){stroke:currentColor}
+/* Long enough to scroll, so what ends it stays in sight. */
+.dbend{position:sticky;bottom:-20px;z-index:1;background:var(--side);margin:4px -20px -20px;padding:10px 20px 20px}
+.dbend .acts{margin-top:0}
+.dbend .brerr{margin:0 0 10px}
+.gtypes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.gtypes button{display:block;text-align:left;padding:10px 12px}
+.gtypes b{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.gtypes button[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+.dbpage{margin-bottom:auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:460px;overflow-wrap:anywhere}
+.dbpage>svg{width:34px;height:34px;color:var(--dim)}

@@ -1,0 +1,16 @@
+[project]
+name = "shop-api"
+version = "0.1.0"
+dependencies = [
+  "fastapi>=0.110",   # web
+  "uvicorn[standard]",
+]
+
+[project.scripts]
+shop-cli = "app.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,14 @@
+# Used by OwlShell in a container whose shell is a plain sh, such as Alpine's.
+# Such a shell can say nothing when a command starts, but its prompt can say how
+# the last one ended. OwlShell sees the start from outside.
+__owl_mark=$OWL_SHELL_MARK
+unset OWL_SHELL_MARK ENV
+# The file that the image itself asked for, if it did.
+if [ -n "${OWL_ENV+x}" ]; then
+  export ENV="$OWL_ENV"
+  unset OWL_ENV
+  if [ -f "$ENV" ] && [ -r "$ENV" ]; then . "$ENV"; fi
+fi
+__owl_esc=$(printf '\033')
+__owl_bel=$(printf '\007')
+PS1='${__owl_esc}]133;D;$?;owl=${__owl_mark}${__owl_bel}'"${PS1-\$ }"

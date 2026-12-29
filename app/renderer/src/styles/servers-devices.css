@@ -1,0 +1,52 @@
+/* ---- devices and remote ------------------------------------------------ */
+#devbar{border-top:1px solid var(--line);border-radius:0;padding:11px 14px;display:flex;
+  align-items:center;gap:10px;background:none;text-align:left;width:100%}
+#devbar:hover{background:var(--hover)}
+#devbar .cut{flex:1;min-width:0}
+#devbar.alert{background:var(--alert-bg);border-top-color:var(--rust);align-items:flex-start}
+#devbar.alert:hover{background:var(--alert-hover)}
+/* a consent notice must stay readable at any sidebar width */
+#devbar.alert .cut{white-space:normal;overflow:visible;text-overflow:clip}
+.stopbtn{flex:none;border:1px solid var(--rust);color:var(--rust);padding:4px 10px;
+  font-size:12px;font-weight:600;border-radius:6px;background:none}
+.stopbtn:hover{background:var(--rust);color:var(--on-accent)}
+/* A plain, small box, wherever something is chosen or filled in. */
+input[type=checkbox]{flex:none;width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer}
+/* Switches, iOS style: a pill that fills with the accent, and a white knob
+   that slides across. Only for the settings of OwlShell itself, where the
+   checkboxes are drawn this way too, so both look the same. */
+.switch,:is(#setBody,#devBody) input[type=checkbox]{flex:none;position:relative;width:38px;height:22px;margin:0;padding:0;
+  border:0;border-radius:11px;background:var(--switch-off);cursor:pointer;
+  appearance:none;-webkit-appearance:none;transition:background .2s}
+.switch .knob,:is(#setBody,#devBody) input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;
+  width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px #0006;transition:transform .2s}
+.switch.on,:is(#setBody,#devBody) input[type=checkbox]:checked{background:var(--accent)}
+.switch.on .knob,:is(#setBody,#devBody) input[type=checkbox]:checked::before{transform:translateX(16px)}
+.switch:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=checkbox]:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){
+  .switch,.switch .knob,:is(#setBody,#devBody) input[type=checkbox],:is(#setBody,#devBody) input[type=checkbox]::before{transition:none}}
+.devhead{display:flex;align-items:center;gap:8px;padding:12px 6px 4px;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.devhead .cut{flex:1}
+.pill{font-size:10px;letter-spacing:.04em;padding:1px 6px;border-radius:9px;border:1px solid var(--line)}
+.pill.on{color:var(--moss);border-color:var(--moss-line)}
+.pill.off{color:var(--dim)}
+.nogroups{padding:2px 8px 6px;font-size:12px;color:var(--dim)}
+.devchip{display:flex;align-items:center;gap:6px;flex:none;margin-right:6px;padding:5px 9px;
+  border-radius:7px;background:var(--chip-bg);color:var(--chip-fg);font-size:12px;font-weight:600}
+.devchip svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.offline{display:flex;align-items:center;gap:9px;padding:9px 18px;background:var(--warn-bg);
+  color:var(--accent);font-size:13px;border-bottom:1px solid var(--line)}
+.offline svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+.panes.unreachable{opacity:.45}
+.drow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.drow:first-of-type{border-top:0}
+.drow .grow1{flex:1;min-width:0}
+.drow.big{align-items:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.on{background:var(--moss)} .dot.off{background:var(--faint)}
+.pin{font-family:"Ubuntu Sans Mono",monospace;font-size:12px;color:var(--dim);word-break:break-all}
+#devBody h3{font-size:13px;margin:18px 0 2px}
+#devBody h3:first-child{margin-top:0}

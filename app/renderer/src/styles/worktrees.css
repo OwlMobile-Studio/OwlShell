@@ -1,0 +1,26 @@
+/* An agent in its own worktree */
+#worktreedlg{width:min(560px,calc(100vw - 32px))}
+#worktreedlg .segmented{flex-wrap:wrap;width:fit-content}
+.tb:has(.treemark){max-width:340px}
+.wtfacts{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:16px 0 12px}
+.wtfacts dt{color:var(--dim)}
+.wtfacts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.treemark{display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--dim);font-size:12px}
+.treemark svg{width:12px;height:12px}
+#treegone,#treelist{width:min(560px,calc(100vw - 32px))}
+.wtlist{margin:0 0 14px;padding:8px 12px;max-height:150px;overflow-y:auto;list-style:none;border:1px solid var(--line);border-radius:7px;font-size:12.5px}
+.wtlist li{overflow-wrap:anywhere;padding:2px 0}
+.wtrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wtrow .grow1{min-width:0}
+.wtdirs{max-height:230px;overflow-y:auto;margin:0 0 12px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:7px}
+.wtdir{display:flex;align-items:center;gap:4px;min-height:28px}
+.wtdir .cb{flex:1;min-width:0;margin:0}
+.wtdir .icon svg{transition:transform .12s}
+.wtdir .icon:not(.open) svg{transform:rotate(-90deg)}
+.wtdir .nokids{width:26px;flex:none}
+.wtchange{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+#treefolders{width:min(480px,calc(100vw - 32px))}
+#treemerge{width:min(980px,94vw)}
+#treemerge .acts{padding:0 20px 16px} #treemerge .pill{margin-right:8px}
+.wtsays{padding:10px 20px 0} .wtsays p{margin:0 0 6px;overflow-wrap:anywhere}
+.wtclash{color:var(--rust);font-weight:600}

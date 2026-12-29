@@ -1,0 +1,4 @@
+name: shop_example
+dependencies:
+  flutter:
+    sdk: flutter

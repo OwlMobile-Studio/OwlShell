@@ -1,0 +1,9 @@
+<project>
+  <parent><artifactId>multi</artifactId></parent>
+  <artifactId>lib</artifactId>
+  <profiles>
+    <profile>
+      <build><plugins><plugin><artifactId>exec-maven-plugin</artifactId></plugin></plugins></build>
+    </profile>
+  </profiles>
+</project>

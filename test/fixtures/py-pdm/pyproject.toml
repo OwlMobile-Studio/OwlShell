@@ -1,0 +1,11 @@
+[project]
+name = "pdm-app"
+
+[tool.pdm.scripts]
+_.env_file = ".env"
+start = "flask run -p 54321"
+test = {cmd = "pytest -x"}
+pre_test = "echo before"
+
+[tool.pdm.scripts.lint]
+shell = "ruff check . && ruff format --check ."

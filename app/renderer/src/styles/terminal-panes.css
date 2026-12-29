@@ -1,0 +1,29 @@
+/* terminals: every session keeps its instance, only one is shown */
+/* The terminal grid is whole cells, so a few pixels are always left over at
+   the edges. Painting the containers in the terminal's own background makes
+   that remainder invisible instead of a black band. */
+.panes{flex:1;min-height:0;position:relative;background:var(--term)}
+/* content-box, because the fit addon takes this element's height as the room
+   there is: with the padding counted in, the last row was drawn over it. */
+.pane{position:absolute;inset:0;box-sizing:content-box;padding:8px 10px 12px;background:var(--term)}
+.pane .xterm-viewport{background:var(--term)!important}
+.pane .xterm{height:100%}
+.ghost{position:absolute;z-index:5;white-space:pre;pointer-events:none;overflow:hidden}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;text-align:center;padding:24px}
+.empty p{margin:0}
+/* Auto margins rather than justify-content: they centre the page when it fits
+   and give way when it does not, so the first card can still be scrolled to. */
+.empty{justify-content:flex-start;overflow-y:auto;min-height:0}
+.empty>:first-child{margin-top:auto}
+.empty>:last-child{margin-bottom:auto}
+#recent{width:min(680px,100%);margin-top:18px;text-align:left}
+#recent h2{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--dim)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 9px;align-items:center;
+  background:var(--side);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+.rcard:hover{background:var(--raise)}
+.rcard svg{color:var(--dim)}
+.rcard .rname{font-weight:600}
+.rcard .rwhat,.rcard .rwhen{grid-column:2;font-size:12px;color:var(--dim)}
+.rcard .rwhat{font-family:var(--mono)}

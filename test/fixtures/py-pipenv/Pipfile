@@ -1,0 +1,10 @@
+[[source]]
+url = "https://pypi.org/simple"
+name = "pypi"
+
+[scripts]
+start = "python main.py"
+lint = 'ruff check .'
+
+[packages]
+requests = "*"

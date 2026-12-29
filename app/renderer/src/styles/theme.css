@@ -1,0 +1,40 @@
+/* Ported from mockup/index.html. Groups in the sidebar, tabs across the top.
+   Every colour is a token: a literal left behind here becomes a dark patch in
+   light mode, which is how the first attempt looked. --accent is replaced at
+   runtime from settings. */
+:root{
+  color-scheme:dark;
+  --term:#171613; --side:#211f1b; --raise:#2d2a24; --line:#3a362e;
+  --text:#ece6d8; --dim:#a79f8e; --faint:#6d6658;
+  --accent:#f2a93b; --accent-hi:#ffbd58; --on-accent:#241a08;
+  --moss:#93ba76; --moss-line:#3f5a37; --rust:#e58469; --blue:#7fb0ee;
+  --sel:#3b362c; --hover:#201f1a; --pane:#0f0e0c; --scrim:#0b0a08b3;
+  --warn-bg:#3a3222; --add-bg:#232b1d;
+  --alert-bg:#3a241f; --alert-hover:#452a24;
+  --switch-off:#4a463d;
+  --chip-bg:#2a3340; --chip-fg:#a7c8de;
+  --path-bg:#2a2419; --path-line:#6b5a33;
+  --sidew:280px;
+  --ui:"Ubuntu Sans",Ubuntu,Cantarell,system-ui,sans-serif;
+  --mono:"Ubuntu Sans Mono","Ubuntu Mono","DejaVu Sans Mono",monospace;
+  --hl-key:#d8a0e8;--hl-str:#9ed98a;--hl-num:#e8b26a;--hl-fn:#8ab6f0;
+  --hl-type:#6fd0c8;--hl-attr:#e2b9f5;--hl-meta:#9aa3b2;
+}
+
+/* Light is a separate palette, not the dark one lightened: warm paper rather
+   than grey, so the two read as the same program in different light. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --term:#fbf8f1; --side:#f1ece0; --raise:#e3dccc; --line:#d5cdb9;
+  --text:#2b2720; --dim:#6f6756; --faint:#9a917e;
+  --accent:#b9731a; --accent-hi:#a3620f; --on-accent:#fff8ea;
+  --moss:#4e7a35; --moss-line:#9db98a; --rust:#b4482b; --blue:#1d5fb8;
+  --sel:#e6ddc8; --hover:#ebe4d4; --pane:#f6f1e6; --scrim:#4a412faa;
+  --warn-bg:#f6e6c2; --add-bg:#e4edd6;
+  --alert-bg:#f7dcd3; --alert-hover:#f0cdc1;
+  --switch-off:#cfc6b2;
+  --chip-bg:#dfe7ef; --chip-fg:#2c5068;
+  --path-bg:#f0e6cf; --path-line:#c09a4e;
+  --hl-key:#8b36a8;--hl-str:#2e7d32;--hl-num:#9a5b00;--hl-fn:#1d5fb8;
+  --hl-type:#00736b;--hl-attr:#7a3fa0;--hl-meta:#5a6472;
+}

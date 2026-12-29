@@ -1,0 +1,62 @@
+{
+  "name": "owlshell",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A personal terminal with groups, a tab strip, and remote control of sessions on your other machine.",
+  "license": "MIT",
+  "author": "OwlMobile Studio <quantm@owlmobile.net>",
+  "homepage": "https://owlmobile.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OwlMobile-Studio/OwlShell.git"
+  },
+  "bugs": "https://github.com/OwlMobile-Studio/OwlShell/issues",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "vite build && node scripts/launch.js",
+    "spike": "electron spike",
+    "mockup": "echo 'OwlShell mockup: http://localhost:12312' && python3 -m http.server 12312 --bind 127.0.0.1 --directory mockup",
+    "site": "echo 'OwlShell site: http://localhost:12313' && python3 -m http.server 12313 --bind 127.0.0.1 --directory site",
+    "build": "vite build",
+    "dev": "node scripts/dev.js",
+    "test": "node --test \"test/**/*.test.{js,ts}\"",
+    "test:db": "OWL_DOCKER=1 node --test \"test/**/*.live.test.ts\"",
+    "test:ssh": "node --test --test-force-exit \"test/ssh/*.live.test.ts\"",
+    "test:db:older": "OWL_DB_SET=older OWL_DOCKER=1 node --test \"test/**/*.live.test.ts\"",
+    "db:versions": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/db-versions.js",
+    "typecheck": "node scripts/typecheck.js",
+    "memory": "node scripts/memory.js",
+    "icons": "electron packaging/make-icons.js",
+    "release:deb": "vite build && node packaging/deb.js",
+    "build:askpass": "node scripts/askpass.js",
+    "release:windows": "vite build && node packaging/windows.js"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-search": "0.16.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0",
+    "highlight.js": "^11.13.0",
+    "mariadb": "^3.5.6",
+    "marked": "^18.4.4",
+    "mongodb": "^8.0.0",
+    "node-pty": "^1.1.0",
+    "node-sql-parser": "5.4.0",
+    "pg": "^8.23.1",
+    "pg-cursor": "^2.22.1",
+    "ssh2": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/pg-cursor": "^2.7.2",
+    "@types/ssh2": "^1.15.6",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "electron": "^45.8.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
+  },
+  "desktopName": "owlshell.desktop"
+}

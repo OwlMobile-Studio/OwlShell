@@ -1,0 +1,6 @@
+[package]
+name = "cli"
+
+[[bin]]
+name = "migrate"
+path = "src/tools/migrate.rs"

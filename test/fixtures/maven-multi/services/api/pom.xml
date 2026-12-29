@@ -1,0 +1,12 @@
+<project>
+  <artifactId>api</artifactId>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <configuration><mainClass>com.acme.Api</mainClass></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

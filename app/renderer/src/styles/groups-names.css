@@ -1,0 +1,18 @@
+/* ---- a group's name, and the emoji to put in front of it ---------------- */
+.namerow{display:flex;gap:8px;margin-top:4px}
+.namerow .field{flex:1;min-width:0;margin-top:0}
+.namerow .plain{flex:none;color:var(--text)}
+.emojibtn{flex:none;width:42px;padding:0;text-align:center;font-size:18px;line-height:1}
+.emojis{margin:-2px 0 14px;padding:10px 0 0 12px;
+  background:var(--term);border:1px solid var(--line);border-radius:7px}
+.emojifind{display:flex;gap:8px;margin:0 12px 8px 0}
+.emojifind .field{flex:1;min-width:0;margin-top:0}
+.emojifind .plain{flex:none}
+.emojilist{height:230px;overflow-y:auto;padding-right:12px}
+.emojitabs{display:flex;margin:0 12px 8px 0;border-bottom:1px solid var(--line)}
+.emojitabs button{flex:1;min-width:0;padding:5px 0;text-align:center;font-size:17px;line-height:1.2;
+  border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px}
+.emojitabs button[aria-pressed="true"]{border-bottom-color:var(--accent)}
+.emojirow{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));margin:2px 0 8px}
+.emojirow button{padding:5px 0;text-align:center;font-size:19px;line-height:1.2}
+.emojirow button.on{background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}

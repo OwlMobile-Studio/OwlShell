@@ -1,0 +1,36 @@
+/* ---- settings ---------------------------------------------------------- */
+.segmented{display:flex;flex:none;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg{border-radius:0;padding:5px 12px;font-size:13px;color:var(--dim)}
+.seg + .seg{border-left:1px solid var(--line)}
+.seg.on{background:var(--accent);color:var(--on-accent);font-weight:600}
+.seg:hover:not(.on){background:var(--hover)}
+.swatches{display:flex;align-items:center;gap:7px;flex:none}
+.sw{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid transparent}
+.sw.on{border-color:var(--text)}
+/* "Automatic" is the absence of a choice, so it shows the palette rather than
+   one colour. */
+.sw.auto{background:conic-gradient(#f2a93b,#93ba76,#8fb4d0,#e58469,#c3a0cf,#f2a93b)}
+.sw:hover{transform:scale(1.1)}
+.colour{width:26px;height:26px;padding:0;border:1px solid var(--line);
+  border-radius:6px;background:none;cursor:pointer}
+.num{width:84px;flex:none;background:var(--term);border:1px solid var(--line);
+  border-radius:6px;padding:6px 8px;text-align:right}
+#setBody .field{flex:1;min-width:120px;background:var(--term);border:1px solid var(--line);
+  border-radius:6px;padding:6px 10px}
+#setBody .agentrow{gap:8px;padding:6px 0}
+#setBody .agentrow .kind{flex:none;min-width:0;width:136px}
+#setBody .agentrow .cmd{font-family:var(--mono)}
+#setBody .agentrow .agicon{width:16px;height:16px;flex:none}
+/* One size whatever the section, so nothing moves on the way from one to another. */
+#settings{width:min(92vw,780px);max-width:none;height:min(84vh,560px)}
+dialog[open]>.setsplit{flex:1;min-height:0;display:flex;border-top:1px solid var(--line)}
+.setlist{flex:none;width:164px;padding:10px 8px;overflow-y:auto;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px}
+.setlist button{flex:none;text-align:left;padding:7px 12px;border-radius:7px;color:var(--dim)}
+.setlist button:hover{background:var(--hover)}
+.setlist button[aria-selected=true]{background:var(--hover);color:var(--text);font-weight:600;
+  box-shadow:inset 3px 0 0 var(--accent)}
+.setpick{display:none;flex:none;margin:12px 20px 4px;background:var(--term);border:1px solid var(--line);
+  border-radius:6px;padding:7px 10px}
+.setsplit .dbody{flex:1;min-width:0;padding-top:8px}
+@media (max-width:680px){.setsplit{flex-direction:column}.setlist{display:none}.setpick{display:block}}

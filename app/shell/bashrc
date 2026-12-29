@@ -1,0 +1,38 @@
+# Used by OwlShell in place of ~/.bashrc, which it reads first. It tells
+# OwlShell when a command starts, how it ended and where the prompt stops, and
+# changes nothing else.
+# The mark proves a message is from this shell and not from a file someone
+# printed, so it is not left where programs could read it.
+__owl_mark=$OWL_SHELL_MARK
+unset OWL_SHELL_MARK
+
+[ -r ~/.bashrc ] && . ~/.bashrc
+
+__owl_prompt() {
+  local code=$?
+  printf '\e]133;D;%s;owl=%s\a' "$code" "$__owl_mark"
+  return "$code"          # whatever runs next still sees the real one
+}
+
+# PS0 is shown once a command has been read, and not for an empty line. Before
+# the start of the command goes the folder it starts in, which nobody else can
+# say in time: `cd web && make` has left it by the time anyone looks.
+PS0="${PS0-}"'\e]133;P;owl='"$__owl_mark"';$PWD;\a\e]133;C;owl='"$__owl_mark"'\a'
+
+# Where the prompt stops and typing starts. Put back at the end each time, since
+# a prompt may be built anew for every line. It names the mark instead of
+# holding it, in case PS1 is exported.
+__owl_end='\[\e]133;B;owl=${__owl_mark}\a\]'
+__owl_ps1() {
+  local code=$?
+  PS1=${PS1//"$__owl_end"/}$__owl_end
+  return "$code"
+}
+
+# First, or the exit code seen would be that of another prompt command.
+case "$(declare -p PROMPT_COMMAND 2>/dev/null)" in
+  "declare -a"*) PROMPT_COMMAND=(__owl_prompt "${PROMPT_COMMAND[@]}" __owl_ps1) ;;
+  *) PROMPT_COMMAND="__owl_prompt${PROMPT_COMMAND:+
+$PROMPT_COMMAND}
+__owl_ps1" ;;
+esac

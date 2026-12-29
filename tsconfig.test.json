@@ -1,0 +1,11 @@
+{
+  // The tests. They run in Node and try the window's own files too, so they
+  // know both a page and Node.
+  "extends": "./tsconfig.main.json",
+  "compilerOptions": {
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": ["test/**/*.ts"],
+  "exclude": ["test/fixtures"]
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwlShell mockup: two groups side by side</title>
+<!-- Design only. Every group, server and row here is made up, and nothing runs.
+     Colours and shapes are those of app/renderer/src/styles/. -->
+<style>
+:root{color-scheme:dark;--term:#171613;--side:#211f1b;--raise:#2d2a24;--line:#3a362e;--text:#ece6d8;--dim:#a79f8e;--faint:#6d6658;
+--accent:#f2a93b;--moss:#93ba76;--moss-line:#3f5a37;--rust:#e58469;--blue:#7fb0ee;--sel:#3b362c;--hover:#201f1a;--warn-bg:#3a3222;--hl-key:#d8a0e8;--hl-num:#e8b26a;
+--ui:"Ubuntu Sans",Ubuntu,Cantarell,system-ui,sans-serif;--mono:"Ubuntu Sans Mono","Ubuntu Mono","DejaVu Sans Mono",monospace}
+:root[data-theme=light]{color-scheme:light;--term:#fbf8f1;--side:#f1ece0;--raise:#e3dccc;--line:#d5cdb9;--text:#2b2720;--dim:#6f6756;--faint:#8a8170;
+--accent:#b9731a;--moss:#4e7a35;--moss-line:#9db98a;--rust:#b4482b;--blue:#1d5fb8;--sel:#e6ddc8;--hover:#ebe4d4;--warn-bg:#f6e6c2;--hl-key:#8b36a8;--hl-num:#9a5b00}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--term);color:var(--text);font:14px/1.4 var(--ui);overflow:hidden;display:grid;grid-template-columns:270px minmax(0,1fr) auto}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:6px;padding:6px 8px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--raise)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.dim{color:var(--dim)}.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.icon{padding:6px;color:var(--dim);flex:none}.icon:hover{color:var(--text)}
+.plain{border:1px solid var(--line);padding:5px 11px}kbd{font:11px var(--mono);color:var(--dim)}
+.pill{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--moss-line);color:var(--moss)}.pill.off{color:var(--dim);border-color:var(--line)}
+/* sidebar */
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;padding:10px 8px 8px 14px}.brand strong{flex:1;font-size:15px}.brand .owl{width:24px;height:24px;color:var(--accent)}
+.devhead{display:flex;justify-content:space-between;padding:10px 14px 4px;font-size:12px;color:var(--dim)}
+#tree{flex:1;overflow:auto;padding:0 8px;min-height:120px}
+.g{display:flex;align-items:center;border-radius:7px;margin-top:2px;border-left:2px solid transparent}
+.g:hover{background:var(--raise)}.g.shown{border-left-color:var(--c)}.g.on{background:var(--sel)}.g.deep{margin-left:16px}
+.gopen{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:8px;font-weight:600}.gopen:hover{background:none!important}
+.gopen .cut{flex:1}.gopen>svg:first-child{color:var(--c)}.count{font-weight:400;color:var(--dim);font-size:12px}
+.swatch{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.where{color:var(--dim)}.g.on .where{color:var(--text)}.where rect:last-child{fill:currentColor;stroke:none}
+#demo{border-top:1px dashed var(--line);padding:10px 10px 12px;max-height:56vh;overflow:auto;scrollbar-width:thin}
+#demo button{display:block;width:100%;padding:3px 8px;font-size:12px;color:var(--blue)}#demo button.on{background:var(--sel);color:var(--text)}
+#demo p{margin:0 8px 4px;font-size:12px;color:var(--dim)}#say{margin-top:8px!important;padding-top:8px;border-top:1px solid var(--line);color:var(--text)!important}
+/* the two sides */
+main{display:flex;min-width:0;min-height:0}body.narrow main{max-width:600px;border-right:1px dashed var(--line)}
+.sd{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.sd.one{flex:1}.two .sd::before{content:"";height:2px;flex:none;background:transparent}.two .sd.on::before{background:var(--c)}
+.two .sd:not(.on) .strip{background:var(--side)}
+.strip{display:flex;align-items:center;gap:2px;padding:6px 6px;border-bottom:1px solid var(--line);flex:none;min-height:48px}
+.tabs{flex:1;min-width:0;display:flex;align-items:center;gap:3px;overflow-x:auto;scrollbar-width:none}
+.who{display:flex;align-items:center;gap:7px;padding:0 10px 0 6px;margin-right:4px;border-right:1px solid var(--line);font-weight:600;max-width:140px;min-width:44px}.who svg{color:var(--c)}
+.tb{display:flex;align-items:center;flex:none;max-width:200px;border-radius:7px;border:1px solid transparent}.tb:hover{background:var(--raise)}
+.tb.cur{background:var(--raise);border-color:var(--line);box-shadow:inset 0 2px 0 var(--c)}.sd:not(.on) .tb.cur{box-shadow:none}
+.tb button:first-child{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 3px 6px 10px}.tb button:hover{background:none}.tb .x{opacity:0;padding:5px}.tb:hover .x,.tb.cur .x{opacity:1}.tb .x svg{width:13px;height:13px}
+#bar{flex:none;width:7px;cursor:col-resize;position:relative;background:none;touch-action:none}
+#bar::before{content:"";position:absolute;inset:0 3px;background:var(--line)}#bar:hover::before,#bar:focus-visible::before,.drag #bar::before{inset:0 2px;background:var(--accent)}
+#bar span{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font:12px var(--mono);white-space:nowrap;z-index:3}
+.drag{cursor:col-resize;user-select:none}.drag #bar span{display:block}
+.note{display:flex;gap:10px;align-items:center;padding:5px 12px;background:var(--warn-bg);font-size:13px;flex:none}.note span{flex:1;min-width:0}
+/* a terminal */
+.term{flex:1;min-height:0;overflow:auto;margin:0;padding:10px 12px;font:14px/1.35 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.term b{color:var(--moss);font-weight:400}.term i{color:var(--blue);font-style:normal}.term em{color:var(--dim);font-style:normal}
+.cur1{display:inline-block;width:8px;height:16px;vertical-align:-3px;outline:1px solid var(--dim);outline-offset:-1px}.sd.on .cur1{background:var(--accent);outline:0}
+.unreach .term{opacity:.45}
+.none{flex:1;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--dim)}
+/* a database */
+.dbbar{display:flex;align-items:center;gap:9px;padding:6px 10px;border-bottom:1px solid var(--line);flex:none;font-size:13px}.dbbar b{white-space:nowrap}.dbbar .cut{flex:1;min-width:0;font-family:var(--mono)}
+.db{flex:1;min-height:0;display:flex}.list{width:176px;flex:none;border-right:1px solid var(--line);background:var(--side);padding:8px;overflow:auto;font-size:13px}
+.list button{display:flex;gap:7px;align-items:center;width:100%;padding:4px 8px}.list button.cur{background:var(--sel)}.list p{margin:2px 8px 5px;font-size:12px;color:var(--dim)}.list svg{width:14px;height:14px}
+.rows{flex:1;min-width:0;display:flex;flex-direction:column}.scroll{flex:1;overflow:auto;min-height:0}
+table{border-collapse:collapse;font:13px var(--mono);min-width:100%}th,td{border:1px solid var(--line);border-left:0;border-top:0;padding:5px 11px;text-align:left;white-space:nowrap}th{position:sticky;top:0;background:var(--side)}th small{color:var(--dim);font-weight:400}tr:hover td{background:var(--hover)}td:first-child{text-align:right}
+.foot{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 10px;font-size:12px;color:var(--dim);flex:none}.foot span{flex:1;min-width:0}
+/* the file panel */
+#file{display:none;width:300px;border-left:1px solid var(--line);background:var(--side);flex-direction:column;min-height:0}.fileon #file{display:flex}
+#file header{display:flex;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line)}#file header b{flex:1}#file pre{margin:0;padding:12px 14px;font:13px/1.5 var(--mono);overflow:auto}
+#menu{position:fixed;z-index:9;min-width:220px;background:var(--side);border:1px solid var(--line);border-radius:9px;padding:5px;box-shadow:0 10px 30px #0007}#menu[hidden]{display:none}
+#menu button{display:flex;justify-content:space-between;gap:20px;width:100%;font-size:13px}#menu hr{border:0;height:1px;margin:5px 6px;background:var(--line)}#menu p{margin:4px 9px;font-size:12px;color:var(--dim)}
+</style>
+<aside>
+  <div class="brand"><svg class="owl" viewBox="0 0 24 24"><path d="M4 3l4 3h8l4-3v10a8 8 0 0 1-16 0z"/><circle cx="8.7" cy="11" r="2.4"/><circle cx="15.3" cy="11" r="2.4"/><path d="M12 13.500v2"/></svg><strong>Main</strong>
+    <button class="icon" id="theme" title="Light or dark" aria-label="Light or dark"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><path d="M8 3v10"/></svg></button></div>
+  <nav id="tree" aria-label="Groups"></nav>
+  <div id="demo"><p>Mockup: screens</p><div id="screens"></div><p id="say" aria-live="polite"></p></div>
+</aside>
+<main id="main"></main>
+<section id="file" aria-label="File"><header><b>README.md</b><button class="icon" id="fileoff" aria-label="Close the file"><svg viewBox="0 0 16 16"><path d="M4.500 4.500l7 7M11.500 4.500l-7 7"/></svg></button></header><pre># Shop
+
+npm install
+npm run dev
+
+The API listens on
+port 4000.</pre></section>
+<div id="menu" role="menu" hidden></div>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
+const P = {
+  plus:'<path d="M8 3v10M3 8h10"/>', x:'<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>', table:'<rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 6.5h12M6.5 6.5V13"/>',
+  database:'<ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 2.7 10 2.7 10 0V4M3 8c0 2.7 10 2.7 10 0"/>',
+  split:'<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M8 3v10"/>', list:'<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.4 3v10"/>',
+  left:'<rect x="2" y="3" width="12" height="10" rx="1.5"/><rect x="3" y="4" width="4.6" height="8"/>', right:'<rect x="2" y="3" width="12" height="10" rx="1.5"/><rect x="8.4" y="4" width="4.6" height="8"/>',
+};
+const svg = (n, c = "") => `<svg class="${c}" viewBox="0 0 16 16" aria-hidden="true">${P[n]}</svg>`;
+const MIN = 320, BAR = 7;                       // the least width of a side
+
+const prompt = (d, more) => `<b>${d}</b> <i>$</i> ${more || ""}`;
+const cursor = '<span class="cur1"></span>';
+const start = () => ({
+  shop: { name:"Shop", c:"#f2a93b", tabs:[
+    ["server", `${prompt("~/shop","npm run dev")}\n<em>listening on http://localhost:4000</em>\nGET /orders 200 12ms\nGET /orders/18 200 4ms\nPOST /orders 201 23ms\n${cursor}`],
+    ["shell", `${prompt("~/shop","git status -s")}\n M src/orders.js\n${prompt("~/shop")}${cursor}`]] },
+  shopdb: { name:"Shop database", c:"#93ba76", in:"shop", db:"PostgreSQL 16.4", at:"app@db.example:5432", tabs:[["orders"],["customers"]] },
+  blog: { name:"Blog", c:"#7fb0ee", tabs:[
+    ["tests", `${prompt("~/blog","npm test")}\n<b>✔</b> renders a post\n<b>✔</b> lists by date\n<b>✔</b> escapes a title\n<em>3 passed in 1.2 s</em>\n${prompt("~/blog")}${cursor}`],
+    ["shell", `${prompt("~/blog")}${cursor}`]] },
+  stage: { name:"Staging", c:"#e58469", db:"MariaDB 11.4", at:"app@staging.example:3306", tabs:[["orders"]] },
+  notes: { name:"Notes", c:"#d8a0e8", tabs:[] },
+  build: { name:"Build", c:"#6fd0c8", device:"Laptop", tabs:[["make", `${prompt("~/build","make all")}\ncc -O2 main.c\ncc -O2 parse.c\n${cursor}`]] },
+});
+let G, S;
+const reset = o => { G = start(); for (const g of Object.values(G)) g.cur = 0; S = { sides:["shop"], on:0, at:.5, folded:{}, offline:false, ...o }; document.body.className = ""; $("#menu").hidden = true; };
+
+// ---- what a click does
+const place = id => S.sides.indexOf(id);
+function go(id) {                              // a group in the list
+  if (place(id) >= 0) S.on = place(id); else S.sides[S.on] = id;
+  draw();
+}
+function beside(id) {                          // it opens on the right, or in the side without the focus
+  if (place(id) >= 0) return go(id);
+  if (S.sides.length === 1) { S.sides.push(id); S.on = 1; } else { S.on = 1 - S.on; S.sides[S.on] = id; }
+  draw();
+}
+function shut(i) { S.sides.splice(i, 1); S.on = 0; draw(); }
+function swap() { S.sides.reverse(); S.on = 1 - S.on; S.at = 1 - S.at; draw(); }
+
+// ---- drawing
+const mark = g => g.db ? svg("database") : '<span class="swatch"></span>';
+function row(id) {
+  const g = G[id], i = place(id), two = S.sides.length === 2;
+  return `<div class="g ${i >= 0 ? "shown" : ""} ${i === S.on ? "on" : ""} ${g.in ? "deep" : ""}" style="--c:${g.c}" data-menu="${id}">
+    <button class="gopen" data-go="${id}" ${i === S.on ? 'aria-current="true"' : ""}>${mark(g)}<span class="cut">${g.name}</span>
+    ${two && i >= 0 ? `<span title="On the ${i ? "right" : "left"}">${svg(i ? "right" : "left", "where")}</span>` : ""}<span class="count">${g.tabs.length}</span></button></div>`;
+}
+const ROWS = [["18","Ada","paid","42.00"],["19","Grace","sent","18.50"],["20","Linus","paid","7.25"],["21","Edsger","new","99.00"],["22","Barbara","paid","31.10"],["23","Donald","sent","64.00"],["24","Radia","new","12.75"]];
+function database(id, g) {
+  const t = g.tabs[g.cur], shut = S.folded[id];
+  return `<div class="dbbar"><button class="icon" data-fold="${id}" title="${shut ? "Show" : "Hide"} the tables" aria-label="${shut ? "Show" : "Hide"} the tables" aria-expanded="${!shut}">${svg("list")}</button><b>${g.db}</b><span class="cut dim">${g.at}</span><span class="pill">connected</span></div>
+  <div class="db">${shut ? "" : `<div class="list"><p>shop / tables</p>${["customers","orders","products"].map(n => `<button class="${t?.[0] === n ? "cur" : ""}" data-table="${id} ${n}">${svg("table")}${n}</button>`).join("")}</div>`}
+  ${t ? `<div class="rows"><div class="scroll"><table><tr><th>id <small>integer</small></th><th>customer <small>text</small></th><th>status <small>text</small></th><th>total <small>numeric</small></th></tr>${ROWS.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</table></div><div class="foot"><span class="cut">Rows 1 to 7 of 7</span><button class="plain" disabled>Save</button></div></div>` : `<div class="none">Choose a table</div>`}</div>`;
+}
+function side(i) {
+  const id = S.sides[i], g = G[id], two = S.sides.length === 2, off = g.device && S.offline;
+  const body = g.db ? database(id, g) : g.tabs.length ? `<pre class="term" tabindex="0" aria-label="${g.tabs[g.cur][0]}">${g.tabs[g.cur][1]}</pre>` : `<div class="none"><span>This group has no tabs.</span><button class="plain" data-new="${id}">New tab</button></div>`;
+  return `<section class="sd ${two ? "" : "one"} ${i === S.on ? "on" : ""} ${off ? "unreach" : ""}" data-side="${i}" style="--c:${g.c}" aria-label="${g.name}">
+    <div class="strip">${two ? `<div class="who" title="${g.name}">${mark(g)}<span class="cut">${g.name}</span></div>` : ""}<div class="tabs">
+      ${g.tabs.map((t, n) => `<div class="tb ${n === g.cur ? "cur" : ""}"><button data-tab="${id} ${n}">${g.db ? svg("table") : ""}<span class="cut">${esc(t[0])}</span></button><button class="x" data-close="${id} ${n}" aria-label="Close ${esc(t[0])}">${svg("x")}</button></div>`).join("")}
+      <button class="icon" data-new="${id}" title="New tab" aria-label="New tab in ${g.name}">${svg("plus")}</button></div>
+      ${two ? `<button class="icon" data-shut="${i}" title="Close this side. Nothing in it ends." aria-label="Close this side">${svg("x")}</button>`
+            : `<button class="icon" id="split" title="Open a group on the side (Ctrl+Shift+D)" aria-label="Open a group on the side" aria-haspopup="menu">${svg("split")}</button>`}</div>
+    ${off ? `<div class="note"><span>${g.device} is offline. Reconnecting. Your session is still running there.</span></div>` : ""}${body}</section>`;
+}
+const room = () => $("#main").clientWidth;
+function draw() {
+  const ids = Object.keys(G), two = S.sides.length === 2;
+  $("#tree").innerHTML = `<div class="devhead">This computer</div>${ids.filter(i => !G[i].device).map(row).join("")}<div class="devhead">Laptop <span class="pill ${S.offline ? "off" : ""}">${S.offline ? "offline" : "online"}</span></div>${ids.filter(i => G[i].device).map(row).join("")}`;
+  const m = $("#main"), fits = room() >= 2 * MIN + BAR;
+  m.className = two ? "two" : "";
+  if (two && !fits) {                          // too narrow: the one with the focus
+    m.innerHTML = side(S.on);
+    m.firstElementChild.style.flex = "1";
+    m.querySelector(".strip").insertAdjacentHTML("afterend", `<div class="note"><span>${G[S.sides[1 - S.on]].name} is beside this. There is no room for both.</span><button class="plain" data-focus="${1 - S.on}">Show it</button></div>`);
+    return;
+  }
+  m.innerHTML = two ? side(0) + `<div id="bar" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the two sides" title="Drag to resize. Double-click for equal halves."><span></span></div>` + side(1) : side(0);
+  if (two) widths();
+}
+function widths() {
+  const all = room() - BAR, w = Math.min(all - MIN, Math.max(MIN, Math.round(all * S.at)));
+  const [a, b] = document.querySelectorAll(".sd");
+  a.style.flex = `0 0 ${w}px`; b.style.flex = "1 1 0";
+  const pc = Math.round(w / all * 100), bar = $("#bar");
+  bar.setAttribute("aria-valuenow", pc); bar.firstElementChild.textContent = `${pc} : ${100 - pc}`;
+}
+function menu(x, y, items) {
+  const m = $("#menu");
+  m.innerHTML = items.map(i => i === "-" ? "<hr>" : typeof i === "string" ? `<p>${i}</p>` : `<button role="menuitem" ${i[1] ? "" : "disabled"}><span>${i[0]}</span>${i[2] ? `<kbd>${i[2]}</kbd>` : ""}</button>`).join("");
+  const does = items.filter(Array.isArray);
+  [...m.querySelectorAll("button")].forEach((b, n) => b.onclick = () => { m.hidden = true; does[n][1](); });
+  m.hidden = false;
+  m.style.left = `${Math.max(4, Math.min(x, innerWidth - m.offsetWidth - 8))}px`; m.style.top = `${Math.min(y, innerHeight - m.offsetHeight - 8)}px`;
+  m.querySelector("button:not(:disabled)")?.focus();
+}
+function groupMenu(id, x, y) {
+  const i = place(id), two = S.sides.length === 2;
+  menu(x, y, [["Open", () => go(id)], ["Open on the side", i < 0 && (() => beside(id))],
+    ...(two && i >= 0 ? ["-", ["Swap left and right", swap], ["Close this side", () => shut(i)]] : []),
+    "-", ["New tab", null], ["Group settings\u2026", null], ["Hide group", null]]);
+}
+const chooser = () => { const r = $("#split").getBoundingClientRect(); menu(r.right - 220, r.bottom + 4, ["Open on the side", ...Object.keys(G).filter(i => place(i) < 0).map(i => [G[i].name, () => beside(i)])]); };
+
+// ---- the mouse and the keys
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"), d = b?.dataset || {};
+  if (!e.target.closest("#menu") && b?.id !== "split") $("#menu").hidden = true;
+  const s = e.target.closest(".sd");
+  if (d.go) return e.ctrlKey ? beside(d.go) : go(d.go);
+  if (d.shut) return shut(+d.shut);
+  if (d.focus) { S.on = +d.focus; return draw(); }
+  if (d.screen) return screen(+d.screen);
+  if (b?.id === "split") return chooser();
+  if (b?.id === "fileoff") { document.body.classList.remove("fileon"); return draw(); }
+  if (b?.id === "theme") { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; return; }
+  if (!s) return;
+  if (S.sides.length === 2) S.on = +s.dataset.side;
+  const [id, n] = (d.tab || d.close || d.table || "").split(" "), g = G[id];
+  if (d.tab) g.cur = +n;
+  if (d.close) { g.tabs.splice(+n, 1); if (g.cur > +n || g.cur >= g.tabs.length) g.cur = Math.max(0, g.cur - 1); }
+  if (d.table) { const at = g.tabs.findIndex(t => t[0] === n); g.cur = at >= 0 ? at : g.tabs.push([n]) - 1; }
+  if (d.new) { const x = G[d.new]; x.cur = x.tabs.push(x.db ? ["products"] : ["shell", `${prompt("~")}${cursor}`]) - 1; }
+  if (d.fold) S.folded[d.fold] = !S.folded[d.fold];
+  draw();
+});
+document.addEventListener("contextmenu", e => { const r = e.target.closest("[data-menu]"); if (r) { e.preventDefault(); groupMenu(r.dataset.menu, e.clientX, e.clientY); } });
+$("#main").addEventListener("pointerdown", e => {
+  const bar = e.target.closest("#bar"); if (!bar) return;
+  e.preventDefault(); bar.focus(); bar.setPointerCapture(e.pointerId); document.body.classList.add("drag");
+  const left = $("#main").getBoundingClientRect().left, all = room() - BAR;
+  const move = v => { S.at = Math.min(1 - MIN / all, Math.max(MIN / all, (v.clientX - left - BAR / 2) / all)); widths(); };
+  bar.addEventListener("pointermove", move);
+  bar.addEventListener("lostpointercapture", () => { bar.removeEventListener("pointermove", move); document.body.classList.remove("drag"); }, { once: true });
+});
+$("#main").addEventListener("dblclick", e => { if (e.target.closest("#bar")) { S.at = .5; widths(); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { $("#menu").hidden = true; return; }
+  const n = { ArrowLeft:-1, ArrowRight:1 }[e.key], two = S.sides.length === 2;
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") { e.preventDefault(); if (two) shut(1 - S.on); else chooser(); }
+  else if (e.ctrlKey && e.shiftKey && n && two) { e.preventDefault(); S.on = n < 0 ? 0 : 1; draw(); }
+  else if (n && e.target.id === "bar") { const all = room() - BAR; S.at = Math.min(1 - MIN / all, Math.max(MIN / all, S.at + n * .02)); widths(); }
+});
+addEventListener("resize", () => draw());
+
+// ---- the screens
+const SCREENS = [
+  ["One group, as today", {}, "The only new thing is the button at the right end of the tabs. It lists the groups you can open beside this one."],
+  ["Right-click a group", {}, "Open on the side puts the group on the right. Ctrl+click on a group does the same.", () => { const r = $('[data-menu="blog"]').getBoundingClientRect(); groupMenu("blog", r.left + 90, r.bottom - 6); }],
+  ["Two shell groups", { sides:["shop","blog"] }, "The coloured line on top is the side with the focus. Typing, shortcuts and a click on a group in the list go to that side. Drag the line between them, or double-click it for equal halves."],
+  ["Shell and database", { sides:["shop","shopdb"], on:1, at:.42 }, "Each side has its own tabs. The first button above the tables hides the list of tables, to make room for the rows."],
+  ["Two databases", { sides:["shopdb","stage"], folded:{ shopdb:true, stage:true } }, "The same table on two servers. Each side saves to its own."],
+  ["Another machine, offline", { sides:["shop","build"], offline:true }, "Only the side that is offline says so. The other goes on."],
+  ["A side with no tabs", { sides:["shop","notes"], on:1 }, "Closing the last tab does not close the side. The cross at its right end does, and nothing in the group ends."],
+  ["With a file open", { sides:["shop","blog"] }, "The file panel stays at the far right and takes room from both sides.", () => { document.body.classList.add("fileon"); draw(); }],
+  ["A narrow window", { sides:["shop","blog"] }, "A side is never under 320 pixels. With no room for two, the one with the focus is shown, and both come back when the window is wider.", () => { document.body.classList.add("narrow"); draw(); }],
+];
+$("#screens").innerHTML = SCREENS.map((s, i) => `<button data-screen="${i}">${s[0]}</button>`).join("");
+function screen(i) {
+  const [, o, say, then] = SCREENS[i];
+  reset(structuredClone(o)); draw();
+  document.querySelectorAll("[data-screen]").forEach((b, n) => b.classList.toggle("on", n === i));
+  $("#say").textContent = say;
+  then?.();
+}
+screen(Math.min(SCREENS.length - 1, Math.max(0, parseInt(location.hash.slice(1)) || 0)));
+</script>
+</html>

@@ -1,0 +1,22 @@
+require "bundler/gem_tasks"
+
+desc "Run the linter"
+task :lint do
+  sh "rubocop"
+end
+
+task default: [:lint, :spec]
+
+namespace :db do
+  desc "Seed the database"
+  task seed: :environment do
+  end
+
+  namespace :data do
+    task "import" do
+    end
+  end
+end
+
+# task :commented
+multitask :parallel => [:lint]

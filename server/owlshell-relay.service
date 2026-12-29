@@ -1,0 +1,59 @@
+# OwlShell relay. Install to /etc/systemd/system/owlshell-relay.service
+#
+# The relay is untrusted by design, so it is also confined: it holds no secrets
+# worth stealing beyond its own TLS key, and a compromise of it must not become
+# a compromise of the machine.
+[Unit]
+Description=OwlShell relay
+Documentation=https://github.com/OwlMobile-Studio/OwlShell
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/node /opt/owlshell-relay/relay.js
+Environment=OWL_RELAY_DIR=/opt/owlshell-relay
+Environment=OWL_RELAY_PORT=8443
+Restart=always
+RestartSec=2
+
+# Reload the allowlist without dropping anyone: systemctl reload owlshell-relay
+ExecReload=/bin/kill -HUP $MAINPID
+
+# No account to log into, no home, no shell.
+DynamicUser=yes
+SupplementaryGroups=
+
+# It needs to read relay.crt, relay.key and allowlist.txt, and write nothing.
+ReadOnlyPaths=/opt/owlshell-relay
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# It is a network service and nothing else.
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressDeny=
+CapabilityBoundingSet=
+
+# A relay that is being hammered should be throttled, not OOM the box.
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

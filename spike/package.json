@@ -1,0 +1,14 @@
+{
+  "name": "owlshell-spike",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Phase 0: one xterm.js pane, one real shell. Proves the stack, then dies.",
+  "main": "main.js",
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-webgl": "^0.19.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron": "^45.8.2",
+    "node-pty": "^1.1.0"
+  }
+}

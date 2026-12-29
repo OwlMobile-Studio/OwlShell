@@ -1,0 +1,53 @@
+/* The file view is the same idea facing the other way: a fixed width, slid
+   out past the right edge when there is no file in it. Its width is dragged
+   rather than fixed, so it carries its own token. */
+/* The dragged width is what you asked for; --fw is what the window can give,
+   so a narrow window shrinks the panel instead of pushing the terminal out of
+   it. Both the width and the margin that hides it read the same value. */
+#filepanel{--fw:min(var(--filew),max(260px,100vw - 420px));
+  position:relative;width:var(--fw);border-right:0;
+  border-left:1px solid var(--line);background:var(--term);
+  margin-right:calc(0px - var(--fw));visibility:hidden;
+  transition:margin-right .18s ease,visibility 0s linear .18s}
+#app.fileon #filepanel{margin-right:0;visibility:visible;
+  transition:margin-right .18s ease}
+/* Wide enough to hit without hunting for it, drawn as the one-pixel line that
+   is already there. */
+#fileresize{position:absolute;left:-3px;top:0;bottom:0;width:7px;z-index:2;
+  cursor:col-resize}
+#fileresize:hover,#fileresize:focus-visible{background:var(--accent);opacity:.55;outline:0}
+/* Over a terminal the pointer would otherwise flicker between the two, and a
+   drag that crosses the iframe-like canvas must not select anything. */
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .panes{pointer-events:none}
+/* The file panel's own tab strip. Deliberately quieter than the one across
+   the top: that one switches what the window is doing, this one switches what
+   is being read beside it. */
+#filetabs{display:flex;align-items:stretch;gap:2px;flex:none;padding:5px 6px 0;
+  overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#filetabs:empty{display:none}
+.ft{display:flex;align-items:center;flex:none;max-width:170px;
+  border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:0;
+  margin-bottom:-1px}
+.ft:hover{background:var(--raise)}
+.ft.on{background:var(--raise);border-color:var(--line)}
+.ftopen{display:flex;align-items:center;gap:4px;min-width:0;padding:5px 2px 5px 9px;
+  font-size:12px;color:var(--dim)}
+.ftopen:hover{background:none}
+.ft.on .ftopen{color:var(--text)}
+.ft .x{opacity:0;padding:4px;margin-right:4px}
+.ft:hover .x,.ft .x:focus-visible,.ft.on .x{opacity:1}
+.ft .x svg{width:12px;height:12px}
+/* Where a dragged tab would land. A line down the gap it is heading for,
+   not a highlight: the tab under the pointer is the neighbour, not the
+   target. */
+.ft.dropbefore{box-shadow:inset 2px 0 0 var(--accent)}
+.ft.dropafter{box-shadow:inset -2px 0 0 var(--accent)}
+.filepane{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden}
+.filepane .pvbody{flex:1;min-height:0;align-items:flex-start}
+.filepane .pvhead,.filepane .pvfoot{padding:9px 10px 9px 14px;flex:none}
+.filepane .pvbody img{align-self:center;margin:auto}
+
+@media (prefers-reduced-motion:reduce){
+  #sidebar,#app.sideoff #sidebar,#filepanel,#app.fileon #filepanel{transition:none}
+}
