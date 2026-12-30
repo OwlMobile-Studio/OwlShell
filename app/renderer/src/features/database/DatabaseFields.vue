@@ -172,7 +172,7 @@ const forget = () => props.group && window.owl.databases.forget(props.group);
     </label>
     <div class="dbtest wide">
       <button type="button" class="plain" :disabled="testing" @click="test">Test connection</button>
-      <span role="status" class="small" :class="{ bad: said && !said.ok }" :title="said?.detail">{{ testing ? "Connecting\u2026" : said?.text }}</span>
+      <span role="status" class="small withicon" :class="{ bad: said && !said.ok }" :title="said?.detail"><Icon v-if="testing" name="running" class="spins" />{{ testing ? "Connecting\u2026" : said?.text }}</span>
     </div>
   </div>
 </template>

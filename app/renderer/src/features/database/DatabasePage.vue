@@ -51,13 +51,13 @@ const lines = (f: string) => `${f.slice(0, 48)}\n${f.slice(48)}`;
       <Icon name="database" />
       <p><b>{{ fullName(group) }}</b></p>
       <p class="dim">This group has no connection yet.</p>
-      <button class="plain" v-if="!state.own" @click="settings">Connection settings</button>
+      <button class="plain withicon" v-if="!state.own" @click="settings"><Icon name="sliders" />Connection settings</button>
     </template>
 
     <template v-else-if="asked?.busy">
       <Icon :name="groupIcon(group)" />
       <p><b>{{ fullName(group) }}</b></p>
-      <p class="dim" role="status">Connecting to {{ hostName(db) }}{{ via }}&hellip;</p>
+      <p class="dim withicon" role="status"><Icon name="running" class="spins" />Connecting to {{ hostName(db) }}{{ via }}&hellip;</p>
       <button class="plain" @click="disconnectDatabase(group)">Cancel</button>
     </template>
 
@@ -71,8 +71,8 @@ const lines = (f: string) => `${f.slice(0, 48)}\n${f.slice(48)}`;
         <label v-if="state.canSave.ok" class="cb"><input type="checkbox" v-model="remember"><span>Remember it on this device, encrypted</span></label>
         <p v-else class="dim small">{{ state.canSave.why }} You are asked again after a restart, or when OwlShell was locked.</p>
         <div class="acts">
-          <button type="button" class="plain" v-if="!state.own" @click="settings">Connection settings</button>
-          <button class="solid">Connect</button>
+          <button type="button" class="plain withicon" v-if="!state.own" @click="settings"><Icon name="sliders" />Connection settings</button>
+          <button class="solid withicon"><Icon name="plug" />Connect</button>
         </div>
       </form>
     </template>
@@ -89,7 +89,7 @@ Now
 {{ lines(cert.cert.fingerprint) }}</pre>
       </div>
       <p class="dim small">If you know it was renewed, forget the old one in the settings, and check the new one when you connect.</p>
-      <button class="plain" v-if="!state.own" @click="settings">Connection settings</button>
+      <button class="plain withicon" v-if="!state.own" @click="settings"><Icon name="sliders" />Connection settings</button>
     </template>
 
     <template v-else-if="cert">
@@ -129,8 +129,8 @@ Now
       <p v-else-if="link && !link.open" role="alert">The connection was lost at {{ time(link.lost) }}.</p>
       <p v-else class="dim">{{ group.tabs.length ? `Your ${group.tabs.length} tab${group.tabs.length > 1 ? "s are" : " is"} back. ` : "" }}OwlShell connects only when you ask.</p>
       <div class="dbacts">
-        <button class="plain" v-if="!state.own" @click="settings">Connection settings</button>
-        <button class="solid" @click="connect">{{ answer ? "Try again" : link ? "Connect again" : "Connect" }}</button>
+        <button class="plain withicon" v-if="!state.own" @click="settings"><Icon name="sliders" />Connection settings</button>
+        <button class="solid withicon" @click="connect"><Icon :name="answer || link ? 'rerun' : 'plug'" />{{ answer ? "Try again" : link ? "Connect again" : "Connect" }}</button>
       </div>
     </template>
   </div>

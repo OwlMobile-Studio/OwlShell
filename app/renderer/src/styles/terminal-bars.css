@@ -18,6 +18,8 @@
 .solid:hover{background:var(--accent-hi)}
 .withicon{display:inline-flex;align-items:center;gap:6px}
 .withicon svg{width:14px;height:14px;flex:none}
+.spins{animation:spin 1.6s linear infinite}      /* something that is being waited for */
+@media (prefers-reduced-motion:reduce){.spins{animation:none}}
 
 /* a tab reopened from the last run, waiting to be started */
 #sleeppane{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -30,6 +32,8 @@
 #sleeppane .solid{margin-top:4px}
 .sleepacts{display:flex;align-items:center;gap:8px}
 .sleepacts .plain{margin-top:4px;padding:7px 14px}
+.sleepspin{animation:spin 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.sleepspin{animation:none}}
 .sleepmark{width:13px;height:13px;flex:none;opacity:.55}
 
 /* finding text in a tab, under the strip for as long as it is open */

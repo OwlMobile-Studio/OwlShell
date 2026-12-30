@@ -325,7 +325,9 @@ export class Sessions extends EventEmitter<Heard> {
   // telling whether the shell is back at its prompt, and typing a command into some other program's input
   // would be worse than useless, so the caller is told to start over in a new
   // shell instead. The same goes for a program that ignores the interrupt.
-  async run(id: string, command: string, dir?: string | null, first?: string | null): Promise<Started> {
+  // `typed`: the same command with what OwlShell adds to it, which is not shown
+  // as what the tab runs.
+  async run(id: string, command: string, dir?: string | null, first?: string | null, typed = command): Promise<Started> {
     if (first && !isPlain(first)) return { error: "the command to run first cannot be typed" };
     const s = this.map.get(id);
     if (!s) return { error: "that shell has closed" };
@@ -347,7 +349,7 @@ export class Sessions extends EventEmitter<Heard> {
       }
       if (!this.map.has(id)) return { error: "that shell has closed" };
       // Ctrl+U drops anything half typed, so it cannot become part of this.
-      s.proc.write((s.ran ? "\x15" : "") + this.goTo(s, dir) + (first ? then(first, "") : "") + command + "\r");
+      s.proc.write((s.ran ? "\x15" : "") + this.goTo(s, dir) + (first ? then(first, "") : "") + typed + "\r");
       s.ran = true;
       s.command = command;
       // A plain sh does not say that it began, and it may be over before anyone

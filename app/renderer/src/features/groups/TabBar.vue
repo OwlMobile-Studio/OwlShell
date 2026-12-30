@@ -5,6 +5,7 @@ import StateIcon from "../../shared/StateIcon.vue";
 import SandboxBadge from "../terminal/SandboxBadge.vue";
 import { agentOf } from "../terminal/status.ts";
 import { isDatabaseGroup, isShellGroup } from "./groups.ts";
+import { helperOf } from "../links/store/links.ts";
 import { treeOf } from "../worktrees/store/worktrees.ts";
 import { ruleOpen, rightsIn, unsavedIn, colorOf, deviceName, allTabs, select, closeTab, rename, newTab, moveTab,
          openFiles, openQuery, firstOf, openRun, rerun, stopRun, moreHere, newTabMenu, tabMenu,
@@ -86,7 +87,7 @@ function tip(t: Tab) {
   if (t.kind === "query") return `${t.database ? `${t.database}: ` : ""}${t.name}${t.state === "running" ? "  \u00b7  running" : ""}`;
   if (isLocalTab(t) && t.sandbox) return `${t.name}  ·  sandboxed in ${t.sandbox.image}  ·  ${t.sandbox.folder}`;
   const code = noSession(t) ? 0 : t.exit;
-  return `${t.name}${statusText(t)}  ·  ${t.cwd}${t.server && t.lost ? "  ·  disconnected" : ""}${isLocalTab(t) && t.killed ? "  ·  its shell was killed" : ""}` +
+  return `${t.name}${statusText(t)}  ·  ${t.cwd}${t.server && t.lost ? "  ·  disconnected" : t.server && t.connecting ? "  ·  connecting" : ""}${isLocalTab(t) && t.killed ? "  ·  its shell was killed" : ""}` +
     (t.state === "failed" ? `  ·  failed${code ? ` with exit code ${code}` : ""}` : "");
 }
 
@@ -125,6 +126,7 @@ const onPlusMenu = (e: MouseEvent) => moreHere(props.group) && newTabMenu(props.
          @contextmenu.prevent.stop="tabMenu(t, $event.clientX, $event.clientY)"
          @dragstart="dragStart($event, t)"
          @dragover.stop="over" @dragleave="leave" @drop.stop="drop($event, t)">
+      <span v-if="helperOf(t)" class="linkmark" :title="`Works for ${helperOf(t)}`">↳</span>
       <!-- A run tab is there for one command, so it can be stopped and started
            from the strip. The icon is what a click does, is always present and
            never moves. Red means the last run failed. -->
@@ -160,6 +162,7 @@ const onPlusMenu = (e: MouseEvent) => moreHere(props.group) && newTabMenu(props.
         <Icon v-else-if="t.kind === 'query'" name="query" />
         <Icon v-else-if="t.kind === 'compare'" name="compare" />
         <Icon v-else-if="t.kind === 'role'" name="role" />
+        <Icon v-else-if="t.server && t.connecting" name="running" class="srvicon spins" />
         <Icon v-else-if="t.server" name="server" class="srvicon" :class="{ lost: t.lost }" />
         <!-- Reopened from the last run and not started: shown as what it will
              be, dimmed, so the strip reads as the workspace you left. -->

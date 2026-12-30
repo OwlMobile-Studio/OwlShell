@@ -36,6 +36,9 @@ export const isHidden = (groups: Node[], g: Node): boolean => !!(g.hidden || par
 const join = (parent: string | null | undefined, name: string) => (parent ? `${parent} / ${name}` : name);
 export const pathOf = (groups: Node[], g: Node | null | undefined): string => (g ? join(parentOf(groups, g)?.name, g.name) : "");
 
+// What a new group is called after its folder: the last part of the path.
+export const nameFrom = (dir: string): string => dir.split(/[/\\]/).filter(Boolean).pop() || "";
+
 // The list as it should be, from a file anybody may have edited: each group's
 // own after it, and a parent that is missing or is itself inside one ignored.
 export function arrange<G extends Node>(groups: G[]): G[] {

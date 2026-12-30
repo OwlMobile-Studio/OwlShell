@@ -2,11 +2,14 @@
 // A folder on this device: typed, or chosen in the system's own dialog.
 const props = defineProps<{ id: string; label: string; placeholder?: string; disabled?: boolean; start?: string }>();
 const folder = defineModel<string>({ required: true });
+const emit = defineEmits<{ chosen: [dir: string] }>();   // in the dialog, not typed
 
 // It opens where the field points, or else at `start`.
 async function browse() {
   const dir = await window.owl.chooseFolder(folder.value.trim() || props.start || "");
-  if (typeof dir === "string") folder.value = dir;
+  if (typeof dir !== "string") return;
+  folder.value = dir;
+  emit("chosen", dir);
 }
 </script>
 

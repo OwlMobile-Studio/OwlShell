@@ -24,6 +24,7 @@ is this, and `mockup/` is where the interface is designed before it is built.
 | [workspace.md](workspace.md) | Reopening the tabs you left, what starts by itself, and groups and workspaces |
 | [resume.md](resume.md) | Going on with an agent's conversation after a restart. Built for Claude Code, Codex and OpenCode 2 |
 | [worktrees.md](worktrees.md) | An agent in a copy of the project of its own, on its own branch. Built |
+| [agent-tabs.md](agent-tabs.md) | Claude in one tab giving work to Codex, OpenCode or Claude in others. Built |
 | [group-types.md](group-types.md) | Database groups beside Shell groups, with PostgreSQL, MariaDB, MySQL and MongoDB |
 | [mongodb.md](mongodb.md) | Database groups for MongoDB, what was tried first, and in which parts. Connecting, looking at documents and changing them, help with filters, `SELECT`, aggregation, the agent, indexes and rules, files and backups, clusters, copying, comparing, and users and roles are built |
 | [redis.md](redis.md) | The plan for Redis and Valkey: what was tried first, a screen of its own for keys, and in which parts. On hold, nothing is built |

@@ -135,3 +135,17 @@
 .cA,.cU{color:var(--moss)}
 .cM,.cR,.cC,.cT{color:var(--blue)}
 .cD,.cX{color:var(--rust)}
+
+/* The bar on an agent's tab: the branch it writes to, and what it has done
+   there. Laid out like the server bar, which answers the same kind of question
+   -- where am I? -- for the same reason. */
+.gitbar{display:flex;align-items:center;gap:8px;padding:4px 12px;min-height:32px;flex:none;
+  border-bottom:1px solid var(--line);font-size:13px}
+.gbicon{width:14px;height:14px;flex:none;color:var(--accent)}
+.gbbranch{flex:none;max-width:40%;font-family:var(--mono)}
+.gbsays{flex:0 1 auto;min-width:0}
+.gbsays.gone{color:var(--rust)}
+.gitbar .gbact{color:var(--dim)}
+.gitbar .gbact:hover{background:var(--raise)}
+.gitbar .gbact.start{color:var(--accent)}
+.gitbar .gbact.start:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}

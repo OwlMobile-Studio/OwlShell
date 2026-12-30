@@ -39,6 +39,7 @@ export interface LocalTab extends TerminalTab {
   mark?: string;                    // how this shell's own prompt is known
   run?: Run;
   up?: "starting" | "running" | null;     // an agent, until it has stopped
+  tools?: true;                     // Claude here was given the ones for other tabs
   last?: LastCommand | null;
   offer?: LastCommand | null;       // the one from last time, to run again
   again?: LastCommand | null;       // that one, while it is being typed
@@ -49,6 +50,7 @@ export interface ServerTab extends TerminalTab {
   server: TabServer;
   sessionId: string;
   lost?: boolean;                   // cut off, and kept for what it printed
+  connecting?: boolean;             // until ssh prints something: a question, or what the server says
 }
 export interface RemoteTab extends TerminalTab {
   device: string;                   // the pin of the machine it is on
@@ -199,6 +201,7 @@ export interface LocalGroup extends GroupBase {
   folded?: boolean;
   hidden?: boolean;
   noList?: boolean;                 // a Database group's tables are not listed
+  agentTabs?: boolean;              // Claude may use the tabs of other agents here
   waiting?: { tabs: unknown[]; active: number };    // as saved, and not opened yet
   recent?: ClosedTab[];
 }

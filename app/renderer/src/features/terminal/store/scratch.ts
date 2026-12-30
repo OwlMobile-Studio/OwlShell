@@ -27,13 +27,15 @@ export function whyNoSend(t: Tab | null): string | null {
   return null;
 }
 
-// Puts it at the prompt, and presses Enter only if it is to run.
-export function sendTo(t: SessionTab, text: string, run: boolean): void {
-  if (!text.trim() || whyNoSend(t)) return;
+// Puts it at the prompt, and presses Enter only if it is to run. True when the
+// text went, so that the pane knows whether to empty itself.
+export function sendTo(t: SessionTab, text: string, run: boolean): boolean {
+  if (!text.trim() || whyNoSend(t)) return false;
   const key = keyOf(t);
   if (runsEach(text, Terminals.takesPaste(key)) &&
-      !confirm(`Send ${text.split("\n").length} lines to "${t.name}"?\n\nWhat runs there does not tell a paste from typing, so each line but the last runs at once.`)) return;
+      !confirm(`Send ${text.split("\n").length} lines to "${t.name}"?\n\nWhat runs there does not tell a paste from typing, so each line but the last runs at once.`)) return false;
   Terminals.paste(key, text);
   if (run) writeTo(t, "\r");
   pad.sent = remember(pad.sent, text);
+  return true;
 }

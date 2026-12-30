@@ -42,7 +42,11 @@ export const sayNotes = (notes: string[]): void => { if (notes.length) alert(`No
 
 // From its tab. That can have been dragged to a group of another project, so
 // then the others are asked: git is only ever run in the folder of a group.
-async function placeOf(t: Tab, what: string): Promise<{ g: LocalGroup; s: WorktreeState } | null> {
+//
+// Nothing is said here. The bar on a worktree tab asks for this whenever a tab
+// is shown or an agent stops, and a dialog box for that would be unbearable;
+// what went wrong comes back instead, for whoever asked to decide.
+export async function treeAt(t: Tab): Promise<{ g: LocalGroup; s: WorktreeState } | { why: string } | null> {
   const tree = treeOf(t), own = groupOf(t);
   if (!tree || !own) return null;
   let why = "No group here is in its repository.";
@@ -51,7 +55,15 @@ async function placeOf(t: Tab, what: string): Promise<{ g: LocalGroup; s: Worktr
     if (s.error === undefined) return { g, s };
     if (g === own) why = s.error;
   }
-  alert(`Could not ${what} "${t.name}".\n\n${why}`);
+  return { why };
+}
+
+// The same, for something a click asked for, where silence would look broken.
+async function placeOf(t: Tab, what: string): Promise<{ g: LocalGroup; s: WorktreeState } | null> {
+  const at = await treeAt(t);
+  if (!at) return null;
+  if ("s" in at) return at;
+  alert(`Could not ${what} "${t.name}".\n\n${at.why}`);
   return null;
 }
 export async function deleteTreeOf(t: Tab): Promise<void> {

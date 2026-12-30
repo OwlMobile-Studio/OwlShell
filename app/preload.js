@@ -275,6 +275,13 @@ const owl = {
     // not allowed to ask for one itself.
     pathOf: file => { try { return webUtils.getPathForFile(file); } catch { return null; } },
   },
+  // Agents that work for another. See docs/agent-tabs.md.
+  links: {
+    onAsk: cb => on("links:ask", cb),
+    onBack: cb => on("links:back", cb),
+    answer: (n, answer) => ipc.send("links:answer", n, answer),
+    reply: (session, tag, since) => ipc.invoke("links:reply", session, tag, since),
+  },
   notify: job => ipc.send("notify:show", job),
   onToast: cb => on("notify:toast", cb),
   onNotifyClick: cb => on("notify:click", cb),

@@ -183,7 +183,7 @@ function startNetwork(lock: Lock): void {
   lock.secrets = secrets;
   lock.more = [queries.vault];
   askpass = new Askpass(secrets);
-  wire(OWN ? mainOnly(ipcMain) : ipcMain, { lock, secrets, queries, agentDir: path.join(OWN ? ownFolder() : app.getPath("userData"), "owl-db"), askpass, unsaved, openDiff: openDiffWindow, diffJobs, sessions, net, send, store,
+  wire(OWN ? mainOnly(ipcMain) : ipcMain, { lock, secrets, queries, agentDir: path.join(OWN ? ownFolder() : app.getPath("userData"), "owl-db"), tabsDir: path.join(OWN ? ownFolder() : app.getPath("userData"), "owl-tabs"), askpass, unsaved, openDiff: openDiffWindow, diffJobs, sessions, net, send, store,
                   sandboxAvailable: SANDBOX_OK });
   net.start();
 }

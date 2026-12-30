@@ -148,3 +148,11 @@ test("a folded group still shows both of the groups that are on screen", async (
   assert.deepEqual(sidebarRows(all, [blog, ...inside, undefined], false).main.map(r => r.g.id), all.map(g => g.id));
   assert.equal(ids(sidebarRows(all, [blog, null], false).main.map(r => r.g)), "shop blog");
 });
+
+test("a new group is named after its folder, not the path", async () => {
+  const { nameFrom } = await lib();
+  assert.equal(nameFrom("/srv/Projects/thing"), "thing");
+  assert.equal(nameFrom("/srv/My Project/"), "My Project");
+  assert.equal(nameFrom("C:\\Projects\\thing"), "thing");
+  assert.equal(nameFrom("/"), "");
+});

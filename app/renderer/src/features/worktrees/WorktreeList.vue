@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from "vue";
 import BaseDialog from "../../shared/BaseDialog.vue";
 import { size } from "../../shared/util.ts";
 import { ui, deleteTree, removeTree } from "../../store.ts";
+import { saysOf } from "./says.ts";
 import type { WorktreeRow } from "../../../../types/ipc.ts";
 
 // Every worktree of a repository, with what it takes. Only those that OwlShell
@@ -31,19 +32,10 @@ watch(on, () => { rows.value = null; error.value = ""; busy.value = false; for (
 watch(() => ui.treeGone || ui.treeMerge, now => { if (!now && on.value) void read(); });
 
 const free = computed(() => (rows.value || []).filter(r => r.state?.clean && !r.state.busy?.length));
-const many = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 function says(r: WorktreeRow): string {
-  const s = r.state;
   if (r.error) return r.error;
-  if (!s) return "Not made by OwlShell";
-  const parts = [
-    s.busy?.length ? `${s.busy.join(", ")} is running` : "",
-    s.missing ? "Its folder is gone" : "",
-    s.fileCount ? `${many(s.fileCount, "file")} not committed` : "",
-    s.commitCount ? (s.same ? `In ${s.into} already` : `${many(s.commitCount, "commit")} not in ${s.into}`) : "",
-    s.loose ? `${many(s.loose, "commit")} on no branch` : "",
-  ].filter(Boolean);
-  return parts.join(", ") || `Nothing that ${s.into} does not have`;
+  if (!r.state) return "Not made by OwlShell";
+  return saysOf(r.state);
 }
 async function one(r: WorktreeRow) {
   if (!on.value || !r.state || busy.value) return;

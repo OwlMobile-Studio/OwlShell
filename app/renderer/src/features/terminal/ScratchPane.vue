@@ -5,7 +5,7 @@ import CodeEditor from "../../shared/CodeEditor.vue";
 import PanelEdge from "../../shared/PanelEdge.vue";
 import * as Terminals from "./terminals.ts";
 import { state, fullName, pad, sendTo, setEdge, togglePad, toTerminal, whyNoSend } from "../../store.ts";
-import { atEdge, look, toSend, type Look } from "./scratch.ts";
+import { atEdge, emptiedBy, look, toSend, type Look } from "./scratch.ts";
 import { isLocalTab, noSession } from "../../shared/util.ts";
 
 // Text to paste into and copy from, the same in every group, and to send to the
@@ -20,9 +20,15 @@ const where = computed(() => [state.currentGroup && fullName(state.currentGroup)
 const busy = computed(() => isLocalTab(tab.value) && tab.value.state === "running");
 const plain = () => null;             // no colours: it can be anything
 
+// Run leaves an empty pad, ready for the next command. Up brings back what ran,
+// and Ctrl+Z the text itself.
 function send(run: boolean) {
   const t = tab.value;
-  if (t && !noSession(t)) sendTo(t, toSend(editor.value?.selected() ?? "", text.value), run);
+  if (!t || noSession(t)) return;
+  const selected = editor.value?.selected() ?? "";
+  if (!sendTo(t, toSend(selected, text.value), run) || !emptiedBy(run, selected)) return;
+  editor.value?.clear();
+  at.value = null;
 }
 const copy = (what: string) => { if (what) navigator.clipboard.writeText(what); };
 const paste = async () => { const t = await navigator.clipboard.readText().catch(() => ""); if (t) editor.value?.put(t); };
@@ -73,7 +79,7 @@ onUnmounted(refit);
   <section class="scratch" aria-label="Scratchpad" :style="{ '--sh': state.prefs.scratchHeight ? `${state.prefs.scratchHeight}px` : undefined }" @keydown="key">
     <PanelEdge side="top" label="Height of the scratchpad" :size="state.prefs.scratchHeight" :least="100" :room="200" @size="(px, done) => setEdge('scratchHeight', px, done)" />
     <div class="dbtools">
-      <button class="solid withicon" :disabled="!!no || !text.trim()" title="Run the selected text, or everything (Ctrl+Enter)" @click="send(true)"><Icon name="play" />Run</button>
+      <button class="solid withicon" :disabled="!!no || !text.trim()" title="Run the selected text, or everything and empty the pad (Ctrl+Enter)" @click="send(true)"><Icon name="play" />Run</button>
       <button class="plain" :disabled="!!no || !text.trim()" title="Put it at the prompt without pressing Enter (Ctrl+Shift+Enter)" @click="send(false)">Insert</button>
       <span class="padto dim small cut grow1">{{ no || `${busy ? "Goes to the program running in" : "Goes to"} ${where}` }}</span>
       <span v-if="looking" class="dim small" role="status">{{ looking }} of {{ pad.sent.length }} sent</span>

@@ -33,3 +33,9 @@ export function look(list: string[], was: Look | null, text: string, way: "back"
 // last, is there nowhere left to go.
 export const atEdge = (text: string, caret: number, way: "back" | "on"): boolean =>
   !(way === "back" ? text.slice(0, caret) : text.slice(caret)).includes("\n");
+
+// Run empties the pad, so the next command starts on a clean one: what ran is
+// in the history, and Ctrl+Z brings the text back. A selection is only part of
+// what is there, so running one leaves the rest alone, and Insert leaves it
+// all: that text is there to be finished at the prompt.
+export const emptiedBy = (run: boolean, selected: string): boolean => run && !selected.trim();

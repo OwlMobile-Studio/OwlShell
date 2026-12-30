@@ -7,6 +7,7 @@ import { state, byKey, groupOf, placeName } from "../../../shared/store/state.ts
 import { onScreen } from "../../groups/store/sides.ts";
 import { entered } from "./last.ts";
 import { readTalk } from "./talk.ts";
+import { keysCame, statusCame } from "../../links/store/links.ts";
 import { queryOfAgent } from "../../database/store/paneagent.ts";
 import type { AgentKind } from "../../../../../types/settings.ts";
 import type { Refused, SessionState, Stat } from "../../../../../types/ipc.ts";
@@ -71,6 +72,7 @@ const onInput = (key: string, data: string) => {
   const t = sessionTab(key);
   if (!t) return;
   writeTo(t, data);
+  keysCame(t, data);
   const r = records.get(key);
   if (r && t.status && (t.status.state === "done" || t.status.state === "error")) { r.touched(t.state === "running"); t.status = r.summary(); }
 };
@@ -97,14 +99,18 @@ Terminals.setStatusHandler((key, data) => {
   r.apply(rep);
   t.status = r.summary();
   if (t.status?.state !== was || t.status?.task !== task) void readTalk(t, was === "working");
-  if (was === "working" && (t.status?.state === "done" || t.status?.state === "idle")) finished(t);
+  const goesOn = statusCame(t, was);
+  if (!goesOn && was === "working" && (t.status?.state === "done" || t.status?.state === "idle")) finished(t);
 });
 
 // A turn ended. Said only for a tab you are not looking at, and not for what
 // a remote session replays when it is attached again: that is old news.
 const REPLAY_MS = 3000;
 export const AGENT_NAMES: Record<AgentKind, string> = { claude: "Claude", codex: "Codex", gemini: "Gemini", opencode: "OpenCode" };
-function finished(t: SessionTab) {
+const finished = (t: SessionTab) => tell(t, "Task complete!");
+// One that works for another, or that others work for, cannot go on without you.
+export const needsYou = (t: SessionTab, what: string) => tell(t, what, true);
+function tell(t: SessionTab, says: string, waits = false) {
   if (!state.prefs.notify) return;
   // One beside a query is looked at with it, and called after it.
   const beside = isLocalTab(t) ? queryOfAgent(t) : null;
@@ -116,8 +122,8 @@ function finished(t: SessionTab) {
   // Group1.Claude.Rabbit 🐰: Task complete! The group and the tab are what tell
   // several agents apart, and you can rename either to say what it is for.
   // The agent goes underneath, unless the tab is already called after it.
-  window.owl.notify({ key: keyOf(t), title: `${[placeName(g), beside?.name, t.name].filter(Boolean).join(".")}: Task complete!`,
-                      body: agent && !t.name.startsWith(agent) ? agent : "" });
+  window.owl.notify({ key: keyOf(t), title: `${[placeName(g), beside?.name, t.name].filter(Boolean).join(".")}: ${says}`,
+                      body: agent && !t.name.startsWith(agent) ? agent : "", ...(waits ? { waits: true } : {}) });
 }
 
 export const onResize = (key: string, cols: number, rows: number) => {

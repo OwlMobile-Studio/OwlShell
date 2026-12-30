@@ -13,6 +13,7 @@ import * as Terminals from "./features/terminal/terminals.ts";
 import { setEnabled as setSuggest } from "./features/terminal/suggest.ts";
 import { applyTheme } from "./features/settings/theme.ts";
 import { shortCwd, keyOf, isLocalTab } from "./shared/util.ts";
+import { watchLinks } from "./features/links/store/links.ts";
 import { agentGone, listenToAgents, queryOfAgent } from "./features/database/store/paneagent.ts";
 import { isHidden, nearestVisible } from "./features/groups/groups.ts";
 import { readEdge } from "./shared/edges.ts";
@@ -35,6 +36,7 @@ import { sizeOf } from "../../db/rules.ts";
 import { reopen } from "./features/groups/store/reopen.ts";
 import { dropTransfer, clampFileWidth } from "./features/files/store/files.ts";
 import { syncDevices } from "./features/servers/store/devices.ts";
+import { showsText } from "./features/servers/text.ts";
 import { lockChanged, whenUnlocked, nowStarted } from "./features/settings/store/lock.ts";
 import type { Agent, SavedGroup } from "../../types/settings.ts";
 import type { LocalGroup } from "../../types/state.ts";
@@ -42,11 +44,16 @@ import type { LocalGroup } from "../../types/state.ts";
 // ---- main-process events ----------------------------------------------
 export function listen(): void {
   listenToAgents();
+  watchLinks();
   watchUnsaved();
   watchSides();
   window.owl.lock.onChanged(lockChanged);
 
-  window.owl.onData((id, data) => Terminals.write(`L${id}`, data));
+  window.owl.onData((id, data) => {
+    Terminals.write(`L${id}`, data);
+    const t = byKey.value.get(`L${id}`);
+    if (t?.kind === undefined && t?.server && t.connecting && showsText(data)) t.connecting = false;
+  });
   window.owl.onState((id, s, code) => setTabState(`L${id}`, s, code));
   window.owl.onKnown(id => {
     const t = byKey.value.get(`L${id}`);
@@ -72,6 +79,7 @@ export function listen(): void {
     }
     if (!info.lost || t.kind !== undefined || !t.server) return removeTab(t);
     t.lost = true;                      // stays, with what it printed
+    t.connecting = false;
     records.delete(keyOf(t));
     t.status = null;
   });
@@ -196,6 +204,7 @@ export async function start(): Promise<void> {
                  ...(g.folded ? { folded: true } : {}),
                  ...(g.hidden ? { hidden: true } : {}),
                  ...(g.noList ? { noList: true } : {}),
+                 ...(g.agentTabs === true ? { agentTabs: true } : {}),
                  ...(later(g) && state.prefs.reopen && g.tabs?.length
                    ? { waiting: { tabs: g.tabs, active: g.active ?? -1 } } : {}),
                  recent: g.recent || [] }));

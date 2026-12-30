@@ -26,6 +26,8 @@ export const ICON: Record<string, string> = {
   compare: '<rect x="2" y="3" width="4.6" height="10" rx="1"/><rect x="9.4" y="3" width="4.6" height="10" rx="1"/>',
   sort: '<path d="M5 6.5L8 3.5l3 3M5 9.5l3 3 3-3"/>',
   more: '<path d="M9.500 2.500h4v4M13.500 2.500L9 7M6.500 13.500h-4v-4M2.500 13.500L7 9"/>',
+  // the menu an ⋯ stands for, as against `more`, which opens something out
+  dots: '<path d="M3.4 8h.1M8 8h.1M12.6 8h.1"/>',
   ...BRAND,
   plus: '<path d="M8 3v10M3 8h10"/>',
   undo: '<path d="M3 6h7a3.5 3.5 0 0 1 0 7H6M5.5 3L3 6l2.5 3"/>',
@@ -40,6 +42,7 @@ export const ICON: Record<string, string> = {
   eye: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.8"/>',
   lock: '<path d="M4 7V5a4 4 0 0 1 8 0v2"/><rect x="3" y="7" width="10" height="6.5" rx="1.5"/>',
   link: '<path d="M6.5 9.5a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5l-.6.6"/><path d="M9.5 6.5a2.5 2.5 0 0 0-3.5 0l-2 2a2.5 2.5 0 0 0 3.5 3.5l.6-.6"/>',
+  plug: '<path d="M5.8 2v3.2M10.2 2v3.2M3.8 5.2h8.4v2.3a4.2 4.2 0 0 1-8.4 0zM8 11.7V14"/>',
   owl: '<path d="M4 3l4 3h8l4-3v10a8 8 0 0 1-16 0z"/><circle cx="8.7" cy="11" r="2.4"/><circle cx="15.3" cy="11" r="2.4"/><path d="M12 13.5v2"/>',
   // one closed outline: teeth drawn as separate rays read as a sun
   gear: '<path d="M6.68 3.28L6.94 1.28L9.06 1.28L9.32 3.28L11.43 4.5L13.28 3.72L14.35 5.56L12.75 6.78L12.75 9.22L14.35 10.44L13.28 12.28L11.43 11.5L9.32 12.72L9.06 14.72L6.94 14.72L6.68 12.72L4.57 11.5L2.72 12.28L1.65 10.44L3.25 9.22L3.25 6.78L1.65 5.56L2.72 3.72L4.57 4.5z"/><circle cx="8" cy="8" r="2"/>',

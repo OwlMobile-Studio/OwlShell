@@ -19,6 +19,7 @@ export interface Parts {
   secrets: Secrets;
   queries: Queries;
   agentDir: string;                         // where an agent beside a query starts
+  tabsDir: string;                          // for what Claude is told of its tools for other tabs
   askpass: Askpass;
   unsaved: { rows: number; queries: number };      // in database tabs, which quitting would lose
   sessions: Sessions;

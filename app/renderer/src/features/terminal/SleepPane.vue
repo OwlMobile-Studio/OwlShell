@@ -16,6 +16,12 @@ const icon = computed(() =>
   : sleepAgent(props.tab) ? `agent-${sleepAgent(props.tab)}`
   : "play");
 const verb = computed(() => (kind.value === "server" ? "Connect" : "Start"));
+// The icon on the button itself: a spinner while it is starting, otherwise
+// what the button does.
+const go = computed(() =>
+  props.tab.waking ? "running"
+  : kind.value === "server" ? "link"
+  : "play");
 const says = computed(() =>
   kind.value === "server" ? "This tab was connected to a server."
   : kind.value === "agent" ? "This tab was running an agent."
@@ -39,12 +45,12 @@ watch(() => props.tab, async t => {
     <p class="dim">{{ says }}</p>
     <p class="sleepwhat cut" :title="sleepWhat(tab)">{{ sleepWhat(tab) }}</p>
     <div v-if="can" class="sleepacts">
-      <button class="solid" :disabled="tab.waking" :title="choose ? 'Which conversation this tab had could not be told. The agent lists them.' : 'Go on with the conversation this tab had'"
-              @click="wake(tab, true)">{{ tab.waking ? "Starting\u2026" : choose ? "Choose\u2026" : "Resume" }}</button>
-      <button class="plain" :disabled="tab.waking" @click="wake(tab)">Start new</button>
+      <button class="solid withicon" :disabled="tab.waking" :title="choose ? 'Which conversation this tab had could not be told. The agent lists them.' : 'Go on with the conversation this tab had'"
+              @click="wake(tab, true)"><Icon :name="tab.waking ? 'running' : choose ? 'list' : 'play'" :class="{ sleepspin: tab.waking }" />{{ tab.waking ? "Starting\u2026" : choose ? "Choose\u2026" : "Resume" }}</button>
+      <button class="plain withicon" :disabled="tab.waking" @click="wake(tab)"><Icon name="plus" />Start new</button>
     </div>
-    <button v-else class="solid" :disabled="tab.waking" @click="wake(tab)">
-      {{ tab.waking ? "Starting\u2026" : verb }}
+    <button v-else class="solid withicon" :disabled="tab.waking" @click="wake(tab)">
+      <Icon :name="go" :class="{ sleepspin: tab.waking }" />{{ tab.waking ? "Starting\u2026" : verb }}
     </button>
     <p class="dim small">Nothing has run in this tab since OwlShell started.</p>
   </div>

@@ -19,7 +19,7 @@ export function wireAgents({ ipcMain, lock, sessions, send, store, diffJobs }: C
       send("notify:click", key);
     } });
     // Focus on a diff window does not count: the toast is in the main one.
-    notifier.show(job, !!BrowserWindow.fromWebContents(e.sender)?.isFocused(), lock.locked);
+    notifier.show(job, !!BrowserWindow.fromWebContents(e.sender)?.isFocused(), lock.locked, job?.waits ? "An agent needs you" : undefined);
   });
 
   // A program that was ended for want of memory, or the shell of a tab, whatever

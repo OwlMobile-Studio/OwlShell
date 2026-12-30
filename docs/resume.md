@@ -102,7 +102,8 @@ there. An older version ignores it.
 - **What OpenCode reports can be faked** by any output in its tab. The ID counts only
   while OpenCode runs there and has a conversation by it.
 - **Only the ID and the two folders are kept.** What was said stays with the agent, and
-  OwlShell does not take it. Whether a conversation is there is told by the name of
+  OwlShell does not take it, except for the reply of an agent that works for another, see
+  [agent-tabs.md](agent-tabs.md). Whether a conversation is there is told by the name of
   its file. Of Codex's the first line is read too, which has the folder and how
   Codex was set up.
 - An agent whose command already says `--resume`, `--continue` or a like word, or

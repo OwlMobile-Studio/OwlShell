@@ -26,7 +26,8 @@ export async function newTab(g: Group, opts: NewTab = {}): Promise<SessionTab | 
   if (g.device !== undefined) return newRemoteTab(g.device, g, opts);
   if (!isShellGroup(g)) return null;
   if (g.waiting && !opts.quiet) await openWaiting(g);
-  const info = await window.owl.session.create({ cwd: opts.cwd || g.cwd, sandbox: plain("sandbox" in opts ? opts.sandbox : g.sandbox) });
+  const info = await window.owl.session.create({ cwd: opts.cwd || g.cwd, sandbox: plain("sandbox" in opts ? opts.sandbox : g.sandbox),
+                                                 ...(opts.run?.agent ? { agent: { kind: opts.run.agent, group: g.id } } : {}) });
   if (info.error !== undefined) return cannotOpen(g, opts, info.error);
   const t: LocalTab = {
     id: String(info.id), sessionId: info.id,
@@ -34,6 +35,7 @@ export async function newTab(g: Group, opts: NewTab = {}): Promise<SessionTab | 
     cwd: shortCwd(info.cwd), state: info.state, sandbox: info.sandbox, mark: info.mark,
     // Named for what it runs, which a program's own title must not replace.
     ...(opts.run ? { run: opts.run } : {}),
+    ...(info.tools ? { tools: true } : {}),
     ...(opts.run || opts.renamed ? { renamed: true } : {}),
   };
   return addTab(g, t, opts.at, opts.select !== false);

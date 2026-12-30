@@ -8,6 +8,7 @@ import { records } from "../../terminal/store/session.ts";
 import { select, rename, moveToGroup } from "./tabs.ts";
 import { changesOf, deleteTreeOf, foldersOf, treeOf } from "../../worktrees/store/worktrees.ts";
 import { ruleOpen } from "../../mongodb/store/docmade.ts";
+import { linkItems, lostWith } from "../../links/store/links.ts";
 import { endAgent } from "../../database/store/paneagent.ts";
 import { forgetDocs } from "../../mongodb/store/docs.ts";
 import { forgetTable } from "../../sql/store/tables.ts";
@@ -26,7 +27,7 @@ const worthAsking = (t: Tab): boolean =>
 const askToClose = (t: Tab): string => t.kind === "docs" ? `Close "${t.name}"?${t.agent ? ` ${t.agent.name} is ended.` : ""}${ruleOpen(t.id) ? " The rules you changed are not saved, and are lost." : ""}${unsavedIn([t]) ? `\n\n${losing([t])}` : ""}` : t.kind === "table" || t.kind === "role" ? `Close "${t.name}"?\n\n${losing([t])}` : t.kind === "query" ? `Close "${t.name}"?${unfiled(t) ? (t.steps ? " Its steps are not kept." : " Its SQL is not kept.") : ""}${t.agent ? ` ${t.agent.name} is ended.` : ""}${t.state === "running" ? " What it is running is stopped." : ""}` : t.server
   ? `Disconnect from ${t.server.where || t.name}?\n\n` +
     "Anything running there stops with the connection, unless you left it in tmux or screen."
-  : `Something is still running in "${t.name}". Close it?`;
+  : `Something is still running in "${t.name}". Close it?${lostWith(t)}`;
 
 export function closeTab(t: Tab): void {
   if (worthAsking(t) && !confirm(askToClose(t))) return;
@@ -76,6 +77,7 @@ export function tabMenu(t: Tab, x: number, y: number): void {
     { label: "Move to group\u2026", key: key("G"), disabled: !!state.own || t.kind === "table" || t.kind === "query" || t.kind === "compare" || t.kind === "role" || t.kind === "docs", action: () => moveToGroup(t) },
     { sep: true },
     { label: "Close", key: key("W"), action: () => g.tabs.includes(t) && closeTab(t) },
+    ...linkItems(t, x, y),
     ...(treeOf(t) ? [{ label: "Changes and merge\u2026", icon: "branch", action: () => { void changesOf(t); } }] : []),
     ...(treeOf(t)?.part ? [{ label: "Folders\u2026", icon: "folder", action: () => { void foldersOf(t); } }] : []),
     ...(treeOf(t) ? [{ label: "Delete worktree\u2026", icon: "branch", action: () => { void deleteTreeOf(t); } }] : []),

@@ -6,6 +6,7 @@ import path from "node:path";
 import { Servers, clean, sshArgs } from "../app/servers.ts";
 import { Sessions } from "../app/sessions.ts";
 import type { Exit } from "../app/types/ipc.ts";
+import { showsText } from "../app/renderer/src/features/servers/text.ts";
 import { tmp } from "./helpers/tmp.ts";
 
 const base = { name: "web", host: "10.0.0.5", user: "deploy", auth: "agent" };
@@ -131,4 +132,9 @@ test("a copy saved with the id still on it would replace the original", () => {
   const all = servers.save({ ...original, name: "web copy" });
   assert.equal(all.length, 1);
   assert.equal(all[0].name, "web copy");
+});
+
+test("a tab is connecting until there is something to read in it", () => {
+  for (const no of ["", "\r\n", "  ", "\x1b[?25l\x1b[2J\x1b[m\x1b[H", "\x1b]0;C:\\Windows\\ssh.exe\x07\x1b[?25h", "\x1b]0;ssh\x1b\\", "\x1b(B\x1b="]) assert.equal(showsText(no), false, JSON.stringify(no));
+  for (const yes of ["deploy@web:~$ ", "\x1b[1mWelcome\x1b[0m", "Are you sure you want to continue connecting (yes/no)? ", "\x1b[?2004h$ "]) assert.equal(showsText(yes), true, JSON.stringify(yes));
 });

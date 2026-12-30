@@ -28,6 +28,8 @@ const tab = ref(0);           // which of the tabs is on show
 const cwd = ref("");
 const color = ref<string | null>(null);   // null means "follow the position"
 const hide = ref(false);
+const helpers = ref(false);   // Claude may use the tabs of other agents
+const LINUX = window.owl.platform === "linux";
 const on = ref(false);
 const image = ref("alpine:latest");
 const folder = ref("");
@@ -71,6 +73,7 @@ watch(() => ui.group, async g => {
   cwd.value = g.cwd || "";
   color.value = g.color || null;
   hide.value = !!g.hidden;
+  helpers.value = !!g.agentTabs;
   on.value = !!g.sandbox;
   image.value = sb.image || "alpine:latest";
   folder.value = sb.folder || g.cwd || "";
@@ -175,6 +178,7 @@ async function save() {
 
   if (repo.value) keepChoice(repo.value.repo, { on: trees.value, without: without.value, copy: copy.value, run: runFirst.value });
   g.name = called;
+  if (helpers.value && !g.sandbox) g.agentTabs = true; else delete g.agentTabs;
   if (dir) g.cwd = dir; else delete g.cwd;
   if (color.value) g.color = color.value; else delete g.color;
   persist();
@@ -237,6 +241,16 @@ async function save() {
         </p>
         <FolderChoice v-if="choosing" v-model="without" :dirs="repo.dirs" />
         <PrepareFields v-if="trees" v-model:copy="copy" v-model:run="runFirst" />
+        </template>
+
+        <template v-if="forShells && LINUX && !on">
+        <label class="cb" style="margin:0 0 4px">
+          <input type="checkbox" v-model="helpers"><span>Claude can use other agents here</span>
+        </label>
+        <p class="dim small" style="margin:0 0 14px">
+          Claude can open tabs of Codex, OpenCode and other Claudes, give them work and get their replies, without asking you.
+          Each works with its own permissions and uses its own limits. For Claude tabs opened from now on.
+        </p>
         </template>
 
         <DatabaseFields v-if="forDatabase" v-model="db" v-model:password="password" :group="ui.group?.id" />

@@ -106,7 +106,7 @@ export const state: State = reactive<State>({
 
 // Dialog state. Each dialog is a component that opens when its slot is set,
 // so nothing has to reach into the DOM to call showModal().
-export type SettingsSection = "appearance" | "terminal" | "agents" | "limits" | "security" | "remote";
+export type SettingsSection = "appearance" | "terminal" | "agents" | "limits" | "security" | "remote" | "about";
 export interface Question { title: string; value: string; options: string[]; resolve: (answer: string | null) => void }
 export type MenuItem = { sep: true } | {
   sep?: undefined;

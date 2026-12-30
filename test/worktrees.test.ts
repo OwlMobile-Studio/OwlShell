@@ -6,6 +6,8 @@ import path from "node:path";
 import { add, bring, count, folders, list, plan, remove, repoOf, slugOf, stateOf, takes, within } from "../app/worktrees.ts";
 import { isSavedTab, saveTab } from "../app/renderer/src/features/groups/workspace.ts";
 import { filesIn, partOf, readChoices, sayPrepare, sizeWithout, toggle } from "../app/renderer/src/features/worktrees/folders.ts";
+import { saysOf } from "../app/renderer/src/features/worktrees/says.ts";
+import type { WorktreeState } from "../app/types/ipc.ts";
 import { agent } from "./helpers/window.ts";
 import { tmp } from "./helpers/tmp.ts";
 
@@ -401,4 +403,24 @@ test("what prepares one is said in a few words", () => {
   assert.equal(sayPrepare({ copy: [".env"], run: "npm ci" }), "Copy .env, then run npm ci");
   assert.equal(sayPrepare({ copy: [], run: "npm ci" }), "Run npm ci");
   assert.equal(sayPrepare({ copy: [], run: "" }), "Nothing");
+});
+
+// The list of worktrees and the bar on an agent's tab both show this, so it is
+// said once. A worktree with nothing in it still says so: a bar that goes
+// blank reads as broken rather than as empty.
+test("what a worktree holds is said in the same words wherever it is shown", () => {
+  const w = (over: Partial<WorktreeState> = {}): WorktreeState => ({
+    dir: "/t/fox", branch: "owl/fox", into: "main", missing: false,
+    files: [], fileCount: 0, ignored: [], ignoredCount: 0,
+    commits: [], commitCount: 0, loose: 0, same: false, clean: true, seen: "x", ...over,
+  });
+  assert.equal(saysOf(w()), "Nothing that main does not have");
+  assert.equal(saysOf(w({ fileCount: 1, clean: false })), "1 file not committed");
+  assert.equal(saysOf(w({ fileCount: 3, commitCount: 2, clean: false })),
+               "3 files not committed, 2 commits not in main");
+  assert.equal(saysOf(w({ commitCount: 2, same: true, clean: false })), "In main already");
+  assert.equal(saysOf(w({ loose: 1, clean: false })), "1 commit on no branch");
+  assert.equal(saysOf(w({ missing: true })), "Its folder is gone");
+  assert.equal(saysOf(w({ busy: ["claude"], fileCount: 1, clean: false })),
+               "claude is running, 1 file not committed");
 });

@@ -61,6 +61,7 @@ function readGroup(g: unknown): SavedGroup | null {
     ...(g.folded ? { folded: true } : {}),
     ...(g.hidden ? { hidden: true } : {}),
     ...(g.noList ? { noList: true } : {}),
+    ...(g.agentTabs === true ? { agentTabs: true } : {}),
     ...(Array.isArray(g.tabs) ? { tabs: g.tabs } : {}),
     ...(typeof g.active === "number" ? { active: g.active } : {}),
     recent: Array.isArray(g.recent) ? g.recent.filter(isCard) : [],

@@ -13,6 +13,8 @@ const tab = computed(() => (props.tab?.server ? props.tab : null));
 // The shell on it that was cut off. Its files have no connection to lose.
 const lost = computed(() => (tab.value && tab.value.kind === undefined && tab.value.lost ? tab.value : null));
 
+const connecting = computed(() => !!tab.value && tab.value.kind === undefined && !!tab.value.connecting);
+
 // Selecting the address takes the keyboard from the terminal, so it goes back
 // once that is over: after a click that selected nothing, or after the copy.
 const refocus = () => setTimeout(() => { if (tab.value && !ui.menu) Terminals.show(keyOf(tab.value)); });
@@ -30,9 +32,10 @@ function menu(e: MouseEvent) {
   <!-- mousedown is held back so the terminal keeps the keyboard, except on the
        address, which can be selected. -->
   <div v-if="tab" class="serverbar" :class="{ lost }" role="status" @mousedown.prevent>
-    <Icon name="server" class="srvicon" />
+    <Icon :name="connecting ? 'running' : 'server'" class="srvicon" :class="{ spins: connecting }" />
     <span class="where cut" @mousedown.stop @click="onClick" @copy="refocus"
           @contextmenu.prevent="menu">{{ tab.server?.where }}</span>
+    <span v-if="connecting" class="dim small">Connecting&hellip;</span>
     <template v-if="lost">
       <span>Disconnected</span>
       <button class="runact" @click="reconnect(lost)"><Icon name="rerun" /><span>Reconnect</span></button>

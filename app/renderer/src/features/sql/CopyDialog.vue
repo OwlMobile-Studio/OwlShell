@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import Icon from "../../shared/Icon.vue";
 import BackupFields from "./BackupFields.vue";
 import BaseDialog from "../../shared/BaseDialog.vue";
 import TargetFields from "../database/TargetFields.vue";
@@ -114,7 +115,7 @@ function show() {
           <div v-if="c.bad" class="dbbad shapesay" role="alert">{{ c.bad.error }}<pre v-if="c.bad.detail">{{ c.bad.detail }}</pre></div>
           <div class="acts">
             <button type="button" class="plain" @click="close">Cancel</button>
-            <button v-if="p.since === null && p.other" type="button" class="solid" :disabled="p.link?.busy" @click="connectDatabase(p.other)">{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
+            <button v-if="p.since === null && p.other" type="button" class="solid withicon" :disabled="p.link?.busy" @click="connectDatabase(p.other)"><Icon :name="p.link?.busy ? 'running' : 'plug'" :class="{ spins: p.link?.busy }" />{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
             <button v-else class="solid" :disabled="!plan || !!plan.no || c.planning">{{ backups.some(b => c!.backups.includes(b.table)) ? "Back up and copy" : "Copy" }}{{ !one && work.length ? ` ${count(work.length, "table")}` : "" }}</button>
           </div>
         </template>

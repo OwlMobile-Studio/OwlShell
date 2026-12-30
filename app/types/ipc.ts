@@ -253,7 +253,12 @@ export type DatabaseForm = { engine: Engine; tls: Database["tls"]; readOnly: boo
   Record<"host" | "user" | "database", string>;
 
 // ---- notifications -------------------------------------------------------
-export interface Toast { key: string; title: string; body: string }
+export interface Toast { key: string; title: string; body: string; waits?: true }      // waits: on you, and has not finished
+
+// ---- agents that work for another ----------------------------------------
+// What Claude asks through its tools, once main has allowed it, and what it is told.
+export type LinkAsk = { what: "tabs" } | { what: "open"; agent: string } | { what: "send"; tab: string; message: string } | { what: "read"; tab: string };
+export type LinkAnswer = { text: string } | { error: string };
 
 // ---- paired devices ------------------------------------------------------
 export interface Device {
@@ -293,7 +298,9 @@ export interface SettingsAnswer extends Omit<SettingsRead, "servers" | "database
 
 // Asked by the window, and answered.
 export interface Asks {
-  "session:create": (opts?: NewSession) => Or<SessionInfo & { mark?: string }>;
+  // `agent`: what is to be started in it, and in which group. `tools`: it was
+  // given the ones for other tabs.
+  "session:create": (opts?: NewSession & { agent?: { kind: AgentKind; group: string } }) => Or<SessionInfo & { mark?: string; tools?: true }>;
   "session:busy": (ids: string[]) => string[];
 
   "lock:status": () => LockStatus;
@@ -347,6 +354,8 @@ export interface Asks {
   // `was` is the one it had, and `others` those of other tabs. `said` is what
   // OpenCode called it, and only given for an OpenCode tab.
   "run:talk": (session: string, was: string | null, others: string[], said: string | null) => Or<{ talk: Talk | null }>;
+  // What an agent answered to the message with that tag, sent at `since`.
+  "links:reply": (session: string, tag: string, since: number) => Or<{ reply: { text: string } | { stopped: true } | { failed: string } | null }>;
   "run:again": (id: string, command: LastCommand["command"], dir: LastCommand["dir"]) => Done;
 
   "url:open": (url: string) => Done;
@@ -546,6 +555,7 @@ export interface Tells {
   "usage:refresh": (account: string) => void;
   "usage:working": (sessions: string[]) => void;
   "notify:show": (job: Toast) => void;
+  "links:answer": (n: number, answer: LinkAnswer) => void;
   "db:exportStop": (job: string) => void;               // or forgets what was shown
   "db:docExportStop": (job: string) => void;
   "db:docImportStop": (job: string) => void;
@@ -591,6 +601,9 @@ export interface Events {
   "db:rowComparing": (tab: string, step: RowCompareStep) => void;
   "db:copying": (job: string, table: string, done: number, rows: number) => void;     // `done`: tables before this one
   "pane:ran": (tab: string, what: AgentRan) => void;
+  // What Claude in that session wants of the tabs that work for it.
+  "links:ask": (n: number, session: string, what: LinkAsk) => void;
+  "links:back": (session: string) => void;    // it was refused while locked
   "databases:changed": (databases: ShownDatabase[]) => void;
   "sftp:transfer": (transfer: Transfer) => void;
   "notify:toast": (toast: Toast) => void;
@@ -871,6 +884,12 @@ export interface Owl {
     remove: Ask<"sftp:remove">;
     onTransfer: Hear<"sftp:transfer">;
     pathOf: (file: File) => string | null;
+  };
+  links: {
+    onAsk: Hear<"links:ask">;
+    onBack: Hear<"links:back">;
+    answer: Tell<"links:answer">;
+    reply: Ask<"links:reply">;
   };
   notify: Tell<"notify:show">;
   onToast: Hear<"notify:toast">;

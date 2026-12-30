@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atEdge, look, MAX_SENT, remember, runsEach, toSend } from "../app/renderer/src/features/terminal/scratch.ts";
+import { atEdge, emptiedBy, look, MAX_SENT, remember, runsEach, toSend } from "../app/renderer/src/features/terminal/scratch.ts";
 
 test("the selected text is sent, or everything", () => {
   assert.equal(toSend("ls", "cd /tmp\nls"), "ls");
@@ -50,4 +50,11 @@ test("the arrows move between lines until there is none that way", () => {
   assert.ok(atEdge("a\nb", 1, "back") && !atEdge("a\nb", 2, "back"));
   assert.ok(atEdge("a\nb", 2, "on") && !atEdge("a\nb", 1, "on"));
   assert.ok(atEdge("", 0, "back") && atEdge("", 0, "on"));
+});
+
+test("running everything empties the pad, and nothing else does", () => {
+  assert.equal(emptiedBy(true, ""), true);
+  assert.equal(emptiedBy(true, " \n"), true, "a selection of nothing is none");
+  assert.equal(emptiedBy(true, "ls"), false, "only part of it ran: the rest stays");
+  assert.equal(emptiedBy(false, ""), false, "Insert leaves it to be finished at the prompt");
 });

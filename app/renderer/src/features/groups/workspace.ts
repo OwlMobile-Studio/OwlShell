@@ -63,6 +63,7 @@ export function saveGroup(g: LocalGroup, plain: Plain = x => x): SavedGroup {
     ...(g.folded ? { folded: true } : {}),
     ...(g.hidden ? { hidden: true } : {}),
     ...(g.noList ? { noList: true } : {}),
+    ...(g.agentTabs ? { agentTabs: true } : {}),
     tabs: g.waiting ? plain(g.waiting.tabs) : kept.map(([, s]) => s),
     active: g.waiting ? g.waiting.active : kept.findIndex(([t]) => t.id === g.active),
     recent: g.recent ? plain(g.recent) : [],

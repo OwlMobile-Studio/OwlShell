@@ -82,6 +82,7 @@ export interface SavedGroup {
   folded?: boolean;
   hidden?: boolean;
   noList?: boolean;                 // a Database group's tables are not listed
+  agentTabs?: boolean;              // Claude may use the tabs of other agents here
   // Each a SavedTab, unless somebody edited the file or a later version wrote
   // it: look with isSavedTab() before opening one.
   tabs?: unknown[];

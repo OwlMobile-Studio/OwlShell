@@ -2,6 +2,7 @@
 import { computed, nextTick, ref } from "vue";
 import type { Component } from "vue";
 import BaseDialog from "../../shared/BaseDialog.vue";
+import AboutSettings from "./AboutSettings.vue";
 import AgentSettings from "./AgentSettings.vue";
 import AppearanceSettings from "./AppearanceSettings.vue";
 import LimitSettings from "./LimitSettings.vue";
@@ -21,6 +22,7 @@ const sections = computed((): Section[] => [
   ...(state.limitsRoom && !state.own ? [{ key: "limits" as const, label: "Limits", is: LimitSettings }] : []),
   { key: "security", label: "Security", is: LockSettings },
   { key: "remote", label: "Remote control", is: RemoteSettings },
+  { key: "about", label: "About", is: AboutSettings },
 ]);
 const now = computed(() => sections.value.find(s => s.key === ui.settingsAt) ?? sections.value[0]);
 

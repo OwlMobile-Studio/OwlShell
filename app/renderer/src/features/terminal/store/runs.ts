@@ -41,14 +41,16 @@ export async function runTarget(g: LocalGroup, target: Pick<RunTarget, "name" | 
 }
 
 // `resume`: go on with the conversation it had, and not with a new one. `first`: a
-// command to run before it, this once.
-export async function startRun(g: LocalGroup, { talk, ...run }: Run, at?: number, resume = false, first?: string): Promise<SessionTab | null> {
+// command to run before it, this once. `aside`: asked for by an agent, so what is
+// on screen stays there and nothing is asked of you.
+export async function startRun(g: LocalGroup, { talk, ...run }: Run, at?: number, resume = false, first?: string, aside = false): Promise<SessionTab | null> {
   const old = resume ? talk : undefined;
-  const t = await newTab(g, { name: run.name, cwd: old?.dir ?? run.cwd, sandbox: run.sandbox, run: old ? { ...run, talk: old } : run, at });
+  const t = await newTab(g, { name: run.name, cwd: old?.dir ?? run.cwd, sandbox: run.sandbox, run: old ? { ...run, talk: old } : run, at, ...(aside ? { select: false, quiet: true } : {}) });
   if (!isLocalTab(t)) return t;
   if (run.agent) t.up = "starting";
-  report(t, old ? await window.owl.run.resume(t.sessionId, run.command, plain(old))
-                : await window.owl.run.start(t.sessionId, run.command, run.cwd, first));
+  const said = old ? await window.owl.run.resume(t.sessionId, run.command, plain(old))
+                 : await window.owl.run.start(t.sessionId, run.command, run.cwd, first);
+  if (!aside) report(t, said);
   return t;
 }
 

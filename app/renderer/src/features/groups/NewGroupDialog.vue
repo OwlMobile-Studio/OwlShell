@@ -5,6 +5,7 @@ import DatabaseFields from "../database/DatabaseFields.vue";
 import FolderField from "./FolderField.vue";
 import Icon from "../../shared/Icon.vue";
 import { state, ui, createGroup, groupsHere } from "../../store.ts";
+import { nameFrom } from "./groups.ts";
 import { blankDatabase } from "../database/databases.ts";
 import type { GroupType } from "../../../../types/settings.ts";
 
@@ -17,6 +18,7 @@ const type = ref<GroupType>("shell");
 const name = ref("");
 const inside = ref("");           // the id of the group it goes in
 const cwd = ref("");
+let filled = "";                  // the name the last chosen folder gave
 const form = ref(blankDatabase());
 const password = ref("");
 const error = ref("");
@@ -30,7 +32,7 @@ const parent = computed(() => homes.value.find(g => g.id === inside.value) || nu
 watch(() => ui.newGroup, async on => {
   password.value = "";
   if (!on) return;
-  type.value = "shell"; name.value = cwd.value = error.value = "";
+  type.value = "shell"; name.value = cwd.value = error.value = filled = "";
   inside.value = on.parent?.id || "";
   form.value = blankDatabase();
   await nextTick();
@@ -38,6 +40,12 @@ watch(() => ui.newGroup, async on => {
 });
 
 watch([type, name, inside, form, password], () => { error.value = ""; }, { deep: true });
+
+// A chosen folder names the group, unless you have typed a name of your own.
+function chosen(dir: string) {
+  if (name.value.trim() && name.value !== filled) return;
+  name.value = filled = nameFrom(dir);
+}
 
 const close = () => { ui.newGroup = null; };
 
@@ -73,7 +81,7 @@ async function save() {
               <option v-for="g in homes" :key="g.id" :value="g.id">{{ g.name }}</option>
             </select>
           </label>
-          <FolderField v-if="type === 'shell'" id="newgroupcwd" class="wide" label="Default folder" v-model="cwd" :start="parent?.cwd"
+          <FolderField v-if="type === 'shell'" id="newgroupcwd" class="wide" label="Default folder" v-model="cwd" :start="parent?.cwd" @chosen="chosen"
                        :placeholder="parent?.cwd ? `The same as ${parent.name}: ${parent.cwd}` : '~/Projects/thing'" />
         </div>
         <p v-if="type === 'shell' && parent?.sandbox && state.sandboxAvailable" class="dim small" style="margin:-4px 0 12px">

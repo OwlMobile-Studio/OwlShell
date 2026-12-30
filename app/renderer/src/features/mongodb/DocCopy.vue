@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import Icon from "../../shared/Icon.vue";
 import BaseDialog from "../../shared/BaseDialog.vue";
 import TargetFields from "../database/TargetFields.vue";
 import { againDocCopy, closeDocCopy, connectDatabase, groupAt, nameAt, openCollection, planDocCopy, runDocCopy, stopDocCopy, ui, unsavedDocs } from "../../store.ts";
@@ -114,7 +115,7 @@ function show() {
           <div v-if="x.bad" class="dbbad shapesay" role="alert">{{ x.bad.error }}<pre v-if="x.bad.detail">{{ x.bad.detail }}</pre></div>
           <div class="acts">
             <button type="button" class="plain" @click="close">Cancel</button>
-            <button v-if="p.since === null && p.other" type="button" class="solid" :disabled="p.link?.busy" @click="connectDatabase(p.other)">{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
+            <button v-if="p.since === null && p.other" type="button" class="solid withicon" :disabled="p.link?.busy" @click="connectDatabase(p.other)"><Icon :name="p.link?.busy ? 'running' : 'plug'" :class="{ spins: p.link?.busy }" />{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
             <button v-else class="solid" :disabled="!plan || !!plan.no || x.planning">Copy{{ one === null && work.length ? ` ${count(work.length, "collection")}` : "" }}</button>
           </div>
         </template>

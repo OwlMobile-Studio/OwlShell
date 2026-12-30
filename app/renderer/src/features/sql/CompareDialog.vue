@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import Icon from "../../shared/Icon.vue";
 import BaseDialog from "../../shared/BaseDialog.vue";
 import TargetFields from "../database/TargetFields.vue";
 import { connectDatabase, databaseOf, nameAt, openCompare, ui, whyNoRows } from "../../store.ts";
@@ -59,7 +60,7 @@ function go() {
         <p v-if="why" class="dim small saysum" role="status">{{ why }}</p>
         <div class="acts">
           <button type="button" class="plain" @click="close">Cancel</button>
-          <button v-if="p.since === null && p.other" type="button" class="solid" :disabled="p.link?.busy" @click="connectDatabase(p.other)">{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
+          <button v-if="p.since === null && p.other" type="button" class="solid withicon" :disabled="p.link?.busy" @click="connectDatabase(p.other)"><Icon :name="p.link?.busy ? 'running' : 'plug'" :class="{ spins: p.link?.busy }" />{{ p.link?.busy ? "Connecting\u2026" : "Connect" }}</button>
           <button v-else class="solid" :disabled="!can">Compare</button>
         </div>
       </div>

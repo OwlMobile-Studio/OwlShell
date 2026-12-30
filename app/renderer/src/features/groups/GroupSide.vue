@@ -8,6 +8,8 @@ import FindBar from "../terminal/FindBar.vue";
 import KilledBar from "../terminal/KilledBar.vue";
 import ServerBar from "../servers/ServerBar.vue";
 import DatabasePane from "../database/DatabasePane.vue";
+import LinkBar from "../links/LinkBar.vue";
+import GitBar from "../git/GitBar.vue";
 import FilesSplit from "../files/FilesSplit.vue";
 import SleepPane from "../terminal/SleepPane.vue";
 import RecentTabs from "./RecentTabs.vue";
@@ -59,10 +61,19 @@ onBeforeUnmount(() => { setHost(props.side.slot, null); if (host.value) Terminal
 watch(() => (tab.value ? keyOf(tab.value) : null), show, { flush: "post" });
 
 // The run bar takes a line from the terminal, which only knows its size once
-// the bar is really there or gone. So does the find bar.
+// the bar is really there or gone. So does the find bar. Which bars, not
+// merely whether there is one: two tabs can both have one and not the same
+// one, and the height is then still new. The git bar is not counted here --
+// whether it is there is only known once git has answered, so it asks for the
+// terminal to be fitted again itself.
 const hasBar = () => {
   const t = tab.value;
-  return isLocalTab(t) ? !!(t.run || t.offer || t.killed) : !!t?.server;
+  if (!t) return "";
+  const killed = isLocalTab(t) && t.killed;
+  return (killed ? "k" : "")
+    + (!killed && isLocalTab(t) && t.run && !t.run.agent ? "r" : "")
+    + (!killed && isLocalTab(t) && t.offer ? "o" : "")
+    + (t.server ? "s" : "");
 };
 watch(hasBar, () => Terminals.refit(), { flush: "post" });
 
@@ -163,6 +174,8 @@ async function onContextMenu(e: MouseEvent) {
       <RerunBar :tab="tab" />
     </template>
     <ServerBar :tab="tab" />
+    <LinkBar :tab="tab" />
+    <GitBar :tab="tab" />
     <FindBar v-if="side.on" />
 
     <div class="offline" v-if="offline">
@@ -187,7 +200,7 @@ async function onContextMenu(e: MouseEvent) {
       <p class="dim">{{ group ? (opening ? "Opening its tabs\u2026"
         : isShellGroup(group) ? "This group has no tabs." : "This version of OwlShell cannot open this group yet.")
         : state.groups.length ? "No group is open." : "No groups yet." }}</p>
-      <button v-if="group" v-show="!opening && isShellGroup(group)" class="solid" @click="newTab(group)">New tab</button>
+      <button v-if="group" v-show="!opening && isShellGroup(group)" class="solid withicon" @click="newTab(group)"><Icon name="plus" />New tab</button>
       <button v-else class="solid" @click="newGroup()">New group</button>
       <RecentTabs v-if="!tab && group?.device === undefined && group && !opening" :group="group" />
     </div>

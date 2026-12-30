@@ -30,15 +30,16 @@ export async function openServer(g: LocalGroup, s: { id: string; name: string },
   }
   return addTab(g, { id: String(info.id), sessionId: info.id, name: freeName(info.server.name),
                      renamed: true, cwd: info.server.where, state: info.state,
-                     server: info.server, lost: false }, at);
+                     server: info.server, lost: false, connecting: true }, at);
 }
 
 // In the same tab, under what the last connection printed.
 export async function reconnect(t: ServerTab): Promise<void> {
   if (!t.lost) return;
   t.lost = false;                       // at once, so a second click does nothing
+  t.connecting = true;
   const r = await window.owl.servers.reconnect(t.sessionId, t.server.id, ...Terminals.sizeOf(keyOf(t)));
-  if (r.error !== undefined) { t.lost = true; return alert(`Could not connect to "${t.server.name}".\n\n${r.error}`); }
+  if (r.error !== undefined) { t.lost = true; t.connecting = false; return alert(`Could not connect to "${t.server.name}".\n\n${r.error}`); }
   t.server = r.server;                  // it may have been edited since
   t.cwd = r.server.where;
   Terminals.show(keyOf(t));
